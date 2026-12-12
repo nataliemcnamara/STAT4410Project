@@ -1,7 +1,7 @@
 ---
 title: "The Role of Race Context in Collegiate Running Performance"
 author: "Seamus Bygrave, Renee Kafka, and Natalie McNamara"
-date: "11-04-2026"
+date: "12-16-2026"
 output: pdf_document
 ---
 
@@ -10,6 +10,8 @@ knitr::opts_chunk$set(echo = FALSE)
 ```
 
 ## 1. Introduction
+
+### Abstract
 
 ### 1.1 Background
 
@@ -1078,7 +1080,44 @@ One final finding of note comes in the comparison of performance distributions b
 
 \newpage
 
-## Remaining Biweekly Schedule
+### 4.1 Discussion and Findings
+
+### RQ1: Weather Conditions and Running Performance
+
+
+
+### RQ2: Altitude, Elevation, and Team Location Exploration
+
+
+
+### RQ3: Exploring Race Context through Classifications and Characteristics
+
+
+
+
+### 4.2 Findings of Note
+
+
+
+### 4.3 Challenges and Limitations in Analysis
+
+
+
+\newpage
+
+
+### 5.1 Project Summary
+
+
+
+### 5.2 Future Work
+
+
+
+\newpage
+
+
+## Remaining Biweekly Schedule (will get rid of soon)
 
 Completions since proposal:
 
