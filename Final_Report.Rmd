@@ -156,6 +156,10 @@ only_run %>%
   )
 ```
 
+The high proportion of missing weather data stems from two distinct sources. First, indoor track meets are held in climate-controlled facilities and therefore have no outdoor weather conditions to record. Second, for outdoor meets, submitting weather conditions alongside race results is not required in the NRCD, and comprehensive weather tracking was not consistently collected prior to August 2023. Because missing weather values are tied to specific race dates and locations, they cannot be reliably filled in or estimated for outdoor weather comparisons.
+
+Despite these gaps, the resulting outdoor weather subset (`weather_run`) still contains 42899 race results across 327 distinct meets, which provides a substantial sample for examining how temperature, humidity, and wind speed relate to running performance. At the same time, this missingness introduces limitations for RQ1: because weather records are concentrated in meets from August 2023 onward and are more complete for cross country (49.71%) than for outdoor track (21.50%), the weather analysis relies more heavily on recent seasons and long-distance events, leaving smaller samples for short- and middle-distance outdoor track races and for extreme weather conditions. Observations without weather measurements (`weather_true == FALSE`) are not discarded; instead, they remain in the shared cleaned dataset (`only_run`) and are used in RQ2 to examine altitude, elevation, and team location and in RQ3 to analyze seasonal progression and race stakes, where weather data is not required.
+
 #### Gender Column Merge
 
 For gender, we have two separate columns, `gender` which only was filled about half of the entries, and `gender_1` which was full. First, compared the entries of the two columns to ensure that none of them were different. This first `all` returns TRUE which tells us we do not have differences in rows where both columns are filled. Thus, we can combine them into one `gender` column for future analysis. 
@@ -338,7 +342,7 @@ only_run %>% count(humidity_category)
 weather_run = only_run %>%
   filter(
     sport_name %in% c("Cross Country", "Outdoor Track"),
-    !is.na(temperature),
+    weather_true,
     !is.na(humidity),
     !is.na(wind_speed),
     !is.na(standardized_time),
