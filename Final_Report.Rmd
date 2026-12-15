@@ -662,7 +662,84 @@ only_run %>%
 
 Our first research question examines whether temperature, humidity, and wind speed are associated with differences in running performance across race distances. Using outdoor race results with available weather measurements, we compared average standardized finishing times across short-, middle-, and long-distance events. Because times were standardized within each combination of sport, event, and gender, negative values indicate faster-than-average performances, while positive values indicate slower-than-average performances.
 
-To visualize these relationships, weather measurements were grouped into five-degree temperature intervals, five-percentage-point humidity intervals, and two-unit wind-speed intervals. Each plotted point represents the average standardized time of results within a weather interval and distance category. We excluded intervals containing fewer than 30 valid results to reduce the influence of very small samples. However, because multiple results can originate from the same meet, the number of individual observations does not necessarily reflect the number of independent weather environments represented.
+To examine potential interactions between weather variables concisely, we combined temperature with humidity across all three distance categories using the categorical temperature (`Cold`, `Cool`, `Mild`, `Hot`) and humidity (`Low`, `Moderate`, `High`) groupings created during data cleaning, and we examined wind speed in two-MPH intervals across temperature categories for long-distance events. In all summaries, we excluded combinations containing fewer than 30 valid results to reduce the influence of very small samples. Individual single-variable weather visualizations are included in the Appendix for reference. Because multiple results can originate from the same meet, the number of individual observations does not necessarily reflect the number of independent weather environments represented.
+
+
+##### Temperature, Humidity, and Running Performance
+
+We first examined how temperature and relative humidity jointly relate to standardized race times across short-, middle-, and long-distance events. Higher humidity can reduce the body's ability to dissipate heat, which may have a stronger effect on performance at warmer temperatures and over longer race distances. Figure _ compares average standardized finishing times across temperature and humidity categories within each distance group.
+
+```{r echo=FALSE}
+temp_humid_summary = weather_run %>%
+  mutate(
+    temperature_category = factor(
+      temperature_category,
+      levels = c("Cold", "Cool", "Mild", "Hot")),
+    humidity_category = factor(
+      humidity_category,
+      levels = c("Low", "Moderate", "High")),
+    distance_category = factor(
+      distance_category,
+      levels = c("Short Distance", "Middle Distance", "Long Distance"))) %>%
+  group_by(distance_category, temperature_category, humidity_category) %>%
+  summarise(
+    avg_time = mean(standardized_time, na.rm = TRUE),
+    n = n(),
+    .groups = "drop") %>%
+  filter(n >= 30)
+
+ggplot(
+  temp_humid_summary,
+  aes(x = temperature_category, y = avg_time, fill = humidity_category)) +
+  geom_col(position = position_dodge(preserve = "single")) +
+  scale_fill_grey() +
+  facet_wrap(~distance_category) +
+  labs(
+    x = "Temperature Category",
+    y = "Average Standardized Race Time",
+    fill = "Humidity",
+    title = "Figure _: Standardized Race Time by Temperature and Humidity")
+```
+
+As shown in Figure _, the combined relationship between temperature and humidity is clearest in long-distance events, where all twelve temperature-humidity combinations meet the 30-result threshold. Across every temperature category in long-distance races, low humidity is associated with the fastest average standardized times (ranging from -0.252 in cold conditions to -0.047 in hot conditions), whereas moderate and high humidity generally correspond to slower performances. Within each humidity level, warmer temperatures also tend to shift average standardized times upward; for instance, under moderate humidity, average standardized time increases steadily from -0.218 in cold conditions and -0.144 in cool conditions to 0.113 in mild conditions and 0.248 in hot conditions. One exception is cold, high-humidity conditions (0.327 across 745 results from 4 meets), which is noticeably slower than cool, high-humidity conditions (-0.062).
+
+In contrast, middle- and short-distance events have substantially fewer combinations meeting the 30-result threshold (five for middle distance and six for short distance), and each plotted group comes from only one to four distinct meets. In middle-distance races, high humidity is associated with slower average times than moderate humidity in both cool (0.206 vs. 0.057) and hot (0.121 vs. -0.006) conditions, while the largest spike occurs in mild, low-humidity conditions (0.728), which reflects 42 results from a single meet. Short-distance results fluctuate between -0.128 and 0.202 without a consistent directional pattern across temperature and humidity pairings.
+
+##### Temperature, Wind Speed, and Long-Distance Running Performance
+
+Next, we examined whether the relationship between wind speed and standardized race time differs across temperature conditions. Because outdoor weather measurements are heavily concentrated in long-distance events—and because short- and middle-distance categories have limited data when divided across two weather variables—Figure __ focuses specifically on long-distance races, plotting average standardized times across two-MPH wind-speed intervals faceted by temperature category.
+
+```{r echo=FALSE}
+temp_wind_summary = weather_run %>%
+  filter(distance_category == "Long Distance") %>%
+  mutate(
+    temperature_category = factor(
+      temperature_category,
+      levels = c("Cold", "Cool", "Mild", "Hot")
+    ),
+    wind_group = floor(wind_speed / 2) * 2
+  ) %>%
+  group_by(temperature_category, wind_group) %>%
+  summarise(
+    avg_time = mean(standardized_time, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  filter(n >= 30)
+
+ggplot(temp_wind_summary, aes(x = wind_group, y = avg_time)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~temperature_category, ncol = 2) +
+  labs(
+    x = "Wind Speed (MPH)",
+    y = "Average Standardized Race Time",
+    title = "Figure _: Long-Distance Race Time by Wind Speed and Temperature"
+  )
+```
+
+Figure __ separates the role of temperature from wind speed more clearly than examining wind speed alone. Across wind-speed intervals, temperature category sets a distinct performance baseline: cold and cool long-distance races generally average faster-than-average times (mostly below zero), mild races stay close to or slightly above zero (ranging from -0.036 to 0.211), and hot races are predominantly slower (mostly between 0.133 and 0.345 across 0–12 MPH). Within each temperature category, however, wind speed does not exhibit a consistent directional trend. The sharpest extremes at high wind speeds—such as -0.420 in cool conditions at 20–22 MPH (551 results from a single meet) and 0.637 to 0.641 in hot conditions at 14–18 MPH (two to three meets)—stem from small numbers of competitions. Because wind direction relative to runners is not recorded in the dataset, these wind-speed fluctuations should continue to be interpreted cautiously.
+
 
 ##### Temperature and Running Performance
 
