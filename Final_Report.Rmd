@@ -871,7 +871,7 @@ We see in this box plot graph that most of the schools in the top 15 participati
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
-When exploring race context, it is imperative to examine the stakes of the races. Everything from time in the season to the race classification can have a physical and/or mental impact on athletes, ultimately influencing how well they perform. Naturally, the first place to start when analyzing race stakes is the season progression - that is, how the performances of athletes change over the course of the season. The importance of races tends to go up as the season progresses, especially as regular season transitions into championship season.
+When exploring race context, it is imperative to examine the stakes of the races. Everything from time in the season to the race classification can have a physical and/or mental impact on athletes, ultimately influencing how well they perform. Naturally, the first place to start when analyzing race stakes is the season progression - that is, how the overall performances of athletes change over the course of the season. The importance of races, in addition to accumulation of training, tends to go up as the season progresses, especially as regular season transitions into championship season.
 
 The first visuals below explore progressions across the season for major events within the sports. These visuals use raw result times since each season occurs across a different span of months. Cross country occurs during the months of August-November, though a majority of meets occur between September and October. Figure 18 averages times for each month across all years of data, which spans 2003-2025.
 
@@ -896,60 +896,40 @@ ggplot(xc_monthly, aes(x = month, y = mean_time, color = gender, group = gender)
     color = "Gender"
   )
 ```
+Across the months of cross country, there are clear declines in times as the season wears on. The only exceptions occur with data that are likely outliers - for instance, 8000-meter races do not usually begin until well into September for men, since 5000-meter races tend to take up most of August. This establishes a correlation between improved performance and late-season races, though it should be stressed that time of season is just one factor in explaining this observation.  
+  
 
-The same visuals were generated for the sport of track. These visuals display a variety of events spanning a wider range of distances, from short sprints to long distances. Indoor track typically occurs during the months of December-March, and average seasonal progressions across recorded years 2008-2026 are displayed below in Figure 19.
+Similar visuals were generated for the sport of track. Complete visuals showing progressions across all the major events in both sports are found in the appendix. To give a sense of average progressions between the track sports, Figure 19 below displays events shared between indoor and outdoor track; it compares average performance progressions between the sports across the recorded years of 2008-2026. While there is some overlap in the seasons, indoor track typically occurs during the months of December-March, while outdoor track begins in early spring and runs through the summer.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
-indoor_monthly = only_run %>%
+shared_events = c("200m", "400m", "800m")
+
+track_monthly = only_run %>%
   filter(
-    sport_name == "Indoor Track",
-    event_name %in% indoor_events
+    sport_name %in% c("Indoor Track", "Outdoor Track"),
+    event_name %in% shared_events
   ) %>%
-  mutate(month = factor(month(date), levels = c(12, 1, 2, 3))) %>%
-  group_by(month, event_name, gender) %>%
+  mutate(month = factor(month(date), levels = c(12, 1, 2, 3, 4, 5, 6, 7))) %>%
+  group_by(sport_name, month, event_name, gender) %>%
   summarise(mean_time = mean(time_seconds)) %>%
-  mutate(event_name = factor(event_name, levels = indoor_events))
+  mutate(event_name = factor(event_name, levels = shared_events))
 
-
-ggplot(indoor_monthly, aes(x = month, y = mean_time, color = gender, group = gender)) +
+ggplot(track_monthly, aes(x = month, y = mean_time, color = gender, linetype = sport_name, group = interaction(gender, sport_name))) +
   geom_line() +
   geom_point(size = 2) +
   facet_wrap(~event_name, scales = "free_y") +
   labs(
-    title = "Figure 19: Average Indoor Track Performances by Month (2008-2026)",
+    title = "Figure 19: Average Track Performances by Month (2004-2026)",
     x = "Month",
     y = "Average Race Time (Seconds)",
-    color = "Gender"
+    color = "Gender",
+    linetype = "Sport"
   )
 ```
+While there were clear declines in times across the season for cross country, the same cannot be said of indoor track, where average result times experience an upward trend as the season wears on. Outdoor track, however, sees clear declines across the events, taking out the rare Janurary outliers. The nature of a smaller indoor track causes runners to make more turns than on an outdoor track, which can build up fatigue and explain both slower times and lack of improvement across the season (Huebsch, 2017). The presence of weather/wind may also play a factor in producing more favorable times in outdoor track. These patterns suggest that the relationship between time of season and athletic performance varies between running sports. While late-season races generally appear to produce faster results in cross country and outdoor track, indoor track demonstrates a more complicated relationship, particularly among shorter-distance events.
+  
 
-The same visual was generated in Figure 20 for outdoor track. The types of events are slightly different but still span events from short sprints to long distances. Outdoor track typically runs from spring to summer months, which is reflected below.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-outdoor_monthly = only_run %>%
-  filter(
-    sport_name == "Outdoor Track",
-    event_name %in% outdoor_events
-  ) %>%
-  mutate(month = month(date)) %>%
-  group_by(month, event_name, gender) %>%
-  summarise(mean_time = mean(time_seconds)) %>%
-  mutate(event_name = factor(event_name, levels = outdoor_events))
-
-
-ggplot(outdoor_monthly, aes(x = month, y = mean_time, color = gender, group = gender)) +
-  geom_line() +
-  geom_point(size = 2) +
-  facet_wrap(~event_name, scales = "free_y") +
-  labs(
-    title = "Figure 20: Average Outdoor Track Performances by Month (2004-2026)",
-    x = "Month",
-    y = "Average Race Time (Seconds)",
-    color = "Gender"
-  )
-```
-
-The next step in exploring potential effects of race stakes is looking at performances across the different race classifications. Figure 21 maps out the distributions of performances across the two major events in cross country according to the race classifications of "Regular", "Regionals", and "Nationals". All of these classifications fall under the NIRCA umbrella - that is, all of the represented performances came from club-only meets.
+The next step in exploring potential effects of race stakes is looking at performances across the different race classifications. "Race classification" denotes the level and importance of a race, beginning with Regular Season and followed by Regionals and Nationals. Figure 20 maps out the distributions of performances across the two major events in cross country according to these classifications. All of these classifications fall under the NIRCA umbrella - that is, all of the represented performances came from club-only meets.
 
 ```{r echo=FALSE}
 xc_stakes = only_run %>%
@@ -978,13 +958,13 @@ ggplot(xc_stakes, aes(x = stake_category, y = time_seconds / 60)) +
     scales = "free_y",
     labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))) +
   labs(
-    title = "Figure 21: Cross Country Performance by Race Stakes",
+    title = "Figure 20: Cross Country Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Minutes)",
   )
 ```
 
-A similar visualization was developed in Figure 22 for track; due to the volume of events, certain events from across the spectrum of distances were chosen to best represent the range of distances in the sport. This includes a short sprint (100m), a long sprint (400m), and a middle distance (1500m). Furthermore, the "regionals" classification does not exist for track, so only performances in regular season vs. championship meets could be compared here.
+A similar visualization was developed in Figure 21 for track; due to the volume of events, certain events from across the spectrum of distances were chosen to best represent the range of distances in the sport. This includes a short sprint (100m), a long sprint (400m), and a middle distance (1500m). Furthermore, the "Regional" classification does not exist for track in this dataset, so only performances in Regular Season vs. Championship meets could be compared here.
 
 ```{r echo=FALSE}
 sprint_stakes = only_run %>%
@@ -1013,13 +993,15 @@ ggplot(sprint_stakes, aes(x = stake_category, y = time_seconds)) +
     scales = "free_y",
     ) +
   labs(
-    title = "Figure 22: Track Performance by Race Stakes",
+    title = "Figure 21: Track Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Seconds)",
   )
 ```
-
-In exploring race stakes, it is also necessary to compare performance distributions between NIRCA and non-NIRCA races. NIRCA races include club-only amateur collegiate athletes, while non-NIRCA races can be hosted by other governing bodies such as the NCAA. This means that, in non-NIRCA races, amateur athletes may be competing against high-level NCAA athletes. Among the two major races in the sport of cross country, performance distributions are compared between NIRCA and non-NIRCA races in Figure 23.
+When comparing performances across race classifications in both Figures 20 and 21, there are visible declines across both sports in the average times and distribution centers from regular season races to national races. Even in an event like the 100m where the margin of improvement is small, the median and distribution are visibly lower for nationals. Here, there seems to be a clear correlation between faster times and heightened race stakes - championship performances not only tend to have faster times, but the distributions are more compact, indicating that athletes are all attempting to run their best. The mental effect of knowing it is a championship race may play a part in this clear showing of stronger performances, though cumulative training over time must again be accounted for when determining why performances are strong.  
+  
+  
+In exploring race stakes, it is also necessary to compare performance distributions between NIRCA and non-NIRCA races. NIRCA races include club-only amateur collegiate athletes, while non-NIRCA races can be hosted by other governing bodies such as the NCAA. This means that, in non-NIRCA races, amateur athletes may be competing against high-level NCAA athletes. Among the two major races in the sport of cross country, performance distributions are compared between NIRCA and non-NIRCA races in Figure 22.
 
 ```{r echo=FALSE}
 xc_nirca = only_run %>%
@@ -1036,15 +1018,20 @@ xc_nirca = only_run %>%
     !(event_name == "6000m" & gender == "M")
   )
 
-ggplot(xc_nirca, aes(x = competition_type, y = time_seconds / 60)) +
-  geom_boxplot() +
-  facet_wrap(~event_name, scales = "free_y", labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))) +
+ggplot(xc_nirca, aes(x = time_seconds / 60, fill = competition_type)) +
+  geom_density(alpha=0.4) +
+  facet_wrap(~event_name, scales = "free", labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))
+  ) +
   labs(
-    title = "Figure 23: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
-    x = "Competition Type",
-    y = "Race Time (Minutes)"
+    title = "Figure 22: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
+    x = "Race Time (Minutes)",
+    y = "Density",
+    fill = "Competition Type"
   )
 ```
+The distributions in Figure 22 show that non-NIRCA races feature faster typical times and a tighter spread than NIRCA races. Specifically, the non-NIRCA curves sit slightly further to the left - indicating faster overall performances - and form taller, narrower peaks, which shows that finishing times are more tightly clustered together rather than spread out. Non-NIRCA races are often hosted by NCAA schools - amateur club athletes can compete in these races if no NIRCA race is available and nearby for them to participate in. Thus, it is possible to conclude that the presence of high-caliber athletes may push the club athletes represented in this dataset to perform better, potentially explaining the visibly lower, compact distributions in comparison with NIRCA-only races.  
+  
+One final analysis concerns that of the `event_type` variable, which is suited particularly for the sport of track. Due to the short distance of races, track events are often run multiple times in a meet, where top athletes qualify for future rounds. Events that are the final round are designated "Finals", and it is worth exploring whether times are generally faster in the last round with final race placement at stake. To give an idea of this, a couple of events (400m and 800m) shared between indoor and outdoor were selected for analysis in Figure 23, which displays performance distributions in these events, grouped by round designation.
 
 ```{r}
 track_400_800 = only_run %>%
@@ -1061,16 +1048,17 @@ track_400_800 = only_run %>%
     !is.na(round_type)
   )
 
-ggplot(track_400_800, aes(x = round_type, y = time_seconds)) +
-  geom_boxplot() +
-  facet_wrap(~ sport_name + event_name, scales = "free_y", ncol = 2) +
+ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
+  geom_density(alpha=0.4) +
+  facet_wrap(event_name ~ sport_name, scales = "free", ncol = 2) +
   labs(
-    title = "Indoor & Outdoor Track Performance: Non-Finals vs. Finals (400m & 800m)",
-    x = "Round Type",
-    y = "Race Time (Seconds)"
+    title = "Figure 23: Indoor & Outdoor Track, Non-Finals vs. Finals (400m & 800m)",
+    x = "Race Time (Seconds)",
+    y = "Density",
+    fill = "Round Type"
   )
 ```
-
+*Both indoor finals see a slight increase, while the finals in outdoor track see a slight decrease but remain largely stagnant. These trends could be due to athlete fatigue across a meet's span - while they may have qualified for later rounds based on previously fast times, this previous racing may hinder their ability to achieve top times later.*
 
 ### 3.4 Qualitative Analysis
 
@@ -1090,17 +1078,7 @@ Altitude, however, appears to have more significance to the race times. We see t
 
 When it comes to locations of the athletes' teams, we can initially look at the schools with the top 15 participation in races in the data set. All of the schools had at least a median score of 0 or less, indicating that they're at least average or above average in terms of race times. Future analysis will allow us more in depth breakdown of each team's training locations and how those altitudes might help or hurt them in their preparation for certain different altitudes at different races. Overall, it's very clear that the locations the runners are coming from most certainly do have an effect on how they perform at different races. 
 
-### RQ3: Exploring Race Context through Classifications and Characteristics
 
-It is crucial to understand both the circumstances surrounding race day as well as the characteristics inherent to a race. These characteristics include the type and classification of a race, which can have differing physical and mental impacts on athletes depending on the sport and event. The time in the season of which a race occurs will also inherently have an impact - races gain increased importance as the season wears on, and theoretically, athletes will strive to improve as a result. In the data visualizations for our third research question, we sought to identify trends that may indicate correlations between race stakes and athlete performance. Specifically, one might hypothesize that the greater the stakes, the faster the times.
-
-Figures 18, 19, and 20 display performance progressions across the seasons of each running sport represented in the data set. Across the months of cross country, there are clear declines in times as the season wears on with only a couple of exceptions. This would establish a correlation between improved performance and late-season races, though it should be stressed that time of season is just one of many considerations when determining why athletes perform the way they do. The same cannot be said of indoor track, where average result times experience an upward trend as the season wears on. Exceptions to this include the longer-distance events. This potentially indicates that it is harder to improve in the short distances even as the season progresses, perhaps simply due to the smaller distance and thus smaller margin for improvement. However, the long distance race performances experience a flat-to-downward trend, reflecting an increased margin for improvement. This is an intriguing finding in the long distances, as athletes tend to experience more burnout in these events as the season wears on. However, it seems that the increased margin for improvement wins out.
-
-Outdoor track events show declines in times across the board – this indicates that athletes generally continue to improve as the outdoor season progresses, regardless of race distance. This trend may reflect both the cumulative effects of training throughout the academic year as well as the gradual increase in meet importance. The smaller, more controlled environment of an indoor track race may also explain the relative lack of improvement in indoor track. These patterns suggest that the relationship between time of season and athletic performance varies between running sports and even between events within the same sport. While late-season races generally appear to produce faster results in cross country and outdoor track, indoor track demonstrates a more complicated relationship, particularly among shorter-distance events.
-
-When comparing performances across race classifications in both Figures 21 and 22, there are visible declines in the average times and distribution centers from regular season races to national races. There is a clear correlation between faster times and heightened race stakes - championship performances not only tend to have faster times, but the distributions are more compact with less outliers, indicating the athletes are attempting to run their best at some of the most important meets of the year. The mental effect of knowing it is a championship race may play a part in this clear showing of stronger performances, though cumulative training over time must again be accounted for when determining why performances are strong.
-
-One final finding of note comes in the comparison of performance distributions between NIRCA and non-NIRCA races. Non-NIRCA races have lower average times and much more compact distributions compared to NIRCA races. Non-NIRCA races are often hosted by NCAA schools - amateur club athletes can compete in these races if no NIRCA race is available and nearby for them to participate in. Thus, it is possible to conclude that the presence of high-caliber athletes may push the club athletes represented in this dataset to perform better, potentially explaining the visibly lower, compact distributions in comparison with NIRCA-only races.
 
 \newpage
 
@@ -1116,7 +1094,7 @@ One final finding of note comes in the comparison of performance distributions b
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
-
+It is crucial to understand both the circumstances surrounding race day as well as the characteristics inherent to a race. These characteristics include the type and classification of a race, which can have differing physical and mental impacts on athletes depending on the sport and event. The time in the season of which a race occurs will also inherently have an impact - races gain increased importance as the season wears on, and theoretically, athletes will strive to improve as a result. In the data visualizations for our third research question, we sought to identify trends that may indicate correlations between race stakes and athlete performance. Specifically, one might hypothesize that the greater the stakes, the faster the times.
 
 
 ### 4.2 Findings of Note
@@ -1141,34 +1119,94 @@ One final finding of note comes in the comparison of performance distributions b
 \newpage
 
 
-## Remaining Biweekly Schedule (will get rid of soon)
+## Appendix
 
-Completions since proposal:
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+indoor_monthly = only_run %>%
+  filter(
+    sport_name == "Indoor Track",
+    event_name %in% indoor_events
+  ) %>%
+  mutate(month = factor(month(date), levels = c(12, 1, 2, 3))) %>%
+  group_by(month, event_name, gender) %>%
+  summarise(mean_time = mean(time_seconds)) %>%
+  mutate(event_name = factor(event_name, levels = indoor_events))
 
-- Extensive data cleaning: filtering out duplicate entries, low-entry niche events, unnecessary columns
 
-- Merged gender columns, date columns
+ggplot(indoor_monthly, aes(x = month, y = mean_time, color = gender, group = gender)) +
+  geom_line() +
+  geom_point(size = 2) +
+  facet_wrap(~event_name, scales = "free_y") +
+  labs(
+    title = "Figure 19: Average Indoor Track Performances by Month (2008-2026)",
+    x = "Month",
+    y = "Average Race Time (Seconds)",
+    color = "Gender"
+  )
+```
 
-- Handling missing data in weather and filling in some NAs for `event_type`
 
-- New columns created to handle available weather data, standardized times
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+outdoor_monthly = only_run %>%
+  filter(
+    sport_name == "Outdoor Track",
+    event_name %in% outdoor_events
+  ) %>%
+  mutate(month = month(date)) %>%
+  group_by(month, event_name, gender) %>%
+  summarise(mean_time = mean(time_seconds)) %>%
+  mutate(event_name = factor(event_name, levels = outdoor_events))
 
-- Classification of events and weather for ease of analysis
 
-- Summaries of major variable groups outlined in 3.2; handled by each member according to which variable group pertains most to individual research question
+ggplot(outdoor_monthly, aes(x = month, y = mean_time, color = gender, group = gender)) +
+  geom_line() +
+  geom_point(size = 2) +
+  facet_wrap(~event_name, scales = "free_y") +
+  labs(
+    title = "Figure 20: Average Outdoor Track Performances by Month (2004-2026)",
+    x = "Month",
+    y = "Average Race Time (Seconds)",
+    color = "Gender"
+  )
+```
 
-- Visual exploration of weather data, climate/location data, and race characteristics/stakes data in relation to result times; race stakes exploration faceted by cross country and track individually
-Initial qualitative analysis/findings
-  
-| Week of    | General Task   | Natalie      | Renee    | Seamus  |
-|------------|----------------|--------------|----------|---------|
-|11/9-11/20  |Reflection on Midterm Report|Finish event_type exploration, include analysis under race stakes.|Categorize findings. Note any other additional uncertainties or unmeasured variables.|Conduct further analysis on altitude significance, team location significance, and race location significance.|
-|11/23-12/4  |Final Edits to Report, Presentation|Develop slides, include more quantitative findings.|Prepare final visuals and consolidate findings.|Develop and complete all visuals for explanation, and prepare for presentation.|
-|12/7-12/14  |Final Paper Turn-In |Edit final visuals, polish paper.|Final polish and edit.|Complete final edits and explanations for trends in altitude and race/team locations.|
+
+```{r}
+xc_rounds = only_run %>%
+  mutate(
+    race_type = case_when(
+      is.na(event_type) | trimws(event_type) == "" ~ "Regular",
+      event_type == "Championship" ~ "Championship"
+    ),
+    race_type = factor(race_type, levels = c("Regular / Unlabeled", "Championship"))
+  ) %>%
+  filter(
+    sport_name == "Cross Country",
+    event_name %in% c("6000m", "8000m"),
+    !is.na(race_type),
+    !(event_name == "6000m" & gender == "M")
+  )
+
+ggplot(xc_rounds, aes(x = race_type, y = time_seconds / 60)) +
+  geom_boxplot() +
+  facet_wrap(
+    ~event_name,
+    scales = "free_y",
+    labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))
+  ) +
+  labs(
+    title = "Cross Country Performance: Regular Season vs. Championship Meets",
+    x = "Race Type",
+    y = "Race Time (Minutes)"
+  )
+```
+
   
 \newpage 
   
 ## References
+
+Huebsch, T. (2017, December 23). Why indoor tracks are slower than outdoor. Canadian Running Magazine. https://runningmagazine.ca/sections/training/indoor-tracks-versus-outdoor-tracks/
 
 Karr, J., Darden, B., Nicholas Pell, & Fryer, R. (2026). National-Running-Club-Database/national running club database public dataset Full Data Release (Version v2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.20578527
 
