@@ -1139,7 +1139,7 @@ ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
     fill = "Round Type"
   )
 ```
-*Both indoor finals see a slight increase, while the finals in outdoor track see a slight decrease but remain largely stagnant. These trends could be due to athlete fatigue across a meet's span - while they may have qualified for later rounds based on previously fast times, this previous racing may hinder their ability to achieve top times later.*
+Compared with previous analyses, clear trends are more difficult to spot here. There is general overlap in all of the curves, but the trends are different between sports. Indoor track sees its non-Finals density curves shifted to the left and more tightly concentrated compared with the Finals curves, indicating times are generally faster in the non-Finals rounds in indoor track. There is less of a difference between the curves in the outdoor track events, with slightly more concentrated curves around the peaks for the Finals curves, simply indicating there is less variability in Finals round times. The peaks between the non-Finals and Finals rounds, however, are nearly the same, so it cannot be definitively concluded whether times are faster in either round.
 
 ### 3.4 Qualitative Analysis
 
@@ -1184,7 +1184,11 @@ It is crucial to understand both the circumstances surrounding race day as well 
 
 ### 4.3 Challenges and Limitations in Analysis
 
+Perhaps one of the biggest challenges we encountered in our analysis was handling the sheer size of this dataset, which contains over 180000 rows and 70 variables. Despite necessary cleaning and filtering of the data, tough decisions had to be made in terms of prioritizing certain variables over others. Not only did many variables pertain to each research question, but each variable often contained numerous unique values that made it difficult to plot comprehensively. For instance, after cleaning out niche events, the sport of outdoor track alone still had 17 unique, standard events; it was not always possible to make useful plots across all of these events, leading to decisions such as targeting the top six events to analyze or shared events between indoor and outdoor. While striving for comprehensiveness was important to capture the full picture, we ultimately had to balance that against conciseness so our findings remained clear and interpretable rather than overwhelming.
 
+Equally as challenging was handling the large amount of missing weather data when analyzing potential weather impacts on running performance. *Renee you may want to take this one* 
+
+Missing values were not simply limited to weather variables; one limitation of this data was that, because the tracking of "context" data (data outside basic finishing times and entry names) for track and cross country is still relatively new, labeling of entries was not always consistent across the entire period starting in the early 2000s to now. This resulted in gray areas and a lack of information that could have introduced noise in our analysis. For instance, while event classifications such as "prelims" existed, there were not enough rows classified in this way to be of use. Unlabeled rows were *likely* predominantly prelims and single-round races, but it would be hard to make a definitive claim, as these rows could very well have included other event types such as finals but simply went unlabeled.
 
 \newpage
 
@@ -1196,11 +1200,28 @@ It is crucial to understand both the circumstances surrounding race day as well 
 ### 5.2 Future Work
 
 
+  
+\newpage 
+  
+## References
+
+Huebsch, T. (2017, December 23). Why indoor tracks are slower than outdoor. Canadian Running Magazine. https://runningmagazine.ca/sections/training/indoor-tracks-versus-outdoor-tracks/
+
+Karr, J., Darden, B., Nicholas Pell, & Fryer, R. (2026). National-Running-Club-Database/national running club database public dataset Full Data Release (Version v2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.20578527
+
+Karr, J. A., Fryer, R. M., & Chawla, N. V. (2026). Racing to the Starting Line: Measuring Opportunity and Improvement in Cross Country (arXiv:2509.10600). arXiv. https://doi.org/10.48550/arXiv.2509.10600
+
+Knechtle, B., Di Gangi, S., Rüst, C. A., Villiger, E., Rosemann, T., & Nikolaidis, P. T. (2019). The role of weather conditions on running performance in the Boston Marathon from 1972 to 2018. PloS one, 14(3), e0212797. https://doi.org/10.1371/journal.pone.0212797
+
+Mantzios, K., Ioannou, L. G., Panagiotaki, Z., Ziaka, S., Périard, J. D., Racinais, S., Nybo, L., & Flouris, A. D. (2022). Effects of Weather Parameters on Endurance Running Performance: Discipline-specific Analysis of 1258 Races. Medicine and science in sports and exercise, 54(1), 153–161. https://doi.org/10.1249/MSS.0000000000002769
+
 
 \newpage
 
 
 ## Appendix
+
+Figure _ below shows the average season progressions across all the major events in indoor track.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 indoor_monthly = only_run %>%
@@ -1226,6 +1247,7 @@ ggplot(indoor_monthly, aes(x = month, y = mean_time, color = gender, group = gen
   )
 ```
 
+Figure _ below shows the average season progressions across all the major events in outdoor track.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 outdoor_monthly = only_run %>%
@@ -1250,49 +1272,3 @@ ggplot(outdoor_monthly, aes(x = month, y = mean_time, color = gender, group = ge
     color = "Gender"
   )
 ```
-
-
-```{r}
-xc_rounds = only_run %>%
-  mutate(
-    race_type = case_when(
-      is.na(event_type) | trimws(event_type) == "" ~ "Regular",
-      event_type == "Championship" ~ "Championship"
-    ),
-    race_type = factor(race_type, levels = c("Regular / Unlabeled", "Championship"))
-  ) %>%
-  filter(
-    sport_name == "Cross Country",
-    event_name %in% c("6000m", "8000m"),
-    !is.na(race_type),
-    !(event_name == "6000m" & gender == "M")
-  )
-
-ggplot(xc_rounds, aes(x = race_type, y = time_seconds / 60)) +
-  geom_boxplot() +
-  facet_wrap(
-    ~event_name,
-    scales = "free_y",
-    labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))
-  ) +
-  labs(
-    title = "Cross Country Performance: Regular Season vs. Championship Meets",
-    x = "Race Type",
-    y = "Race Time (Minutes)"
-  )
-```
-
-  
-\newpage 
-  
-## References
-
-Huebsch, T. (2017, December 23). Why indoor tracks are slower than outdoor. Canadian Running Magazine. https://runningmagazine.ca/sections/training/indoor-tracks-versus-outdoor-tracks/
-
-Karr, J., Darden, B., Nicholas Pell, & Fryer, R. (2026). National-Running-Club-Database/national running club database public dataset Full Data Release (Version v2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.20578527
-
-Karr, J. A., Fryer, R. M., & Chawla, N. V. (2026). Racing to the Starting Line: Measuring Opportunity and Improvement in Cross Country (arXiv:2509.10600). arXiv. https://doi.org/10.48550/arXiv.2509.10600
-
-Knechtle, B., Di Gangi, S., Rüst, C. A., Villiger, E., Rosemann, T., & Nikolaidis, P. T. (2019). The role of weather conditions on running performance in the Boston Marathon from 1972 to 2018. PloS one, 14(3), e0212797. https://doi.org/10.1371/journal.pone.0212797
-
-Mantzios, K., Ioannou, L. G., Panagiotaki, Z., Ziaka, S., Périard, J. D., Racinais, S., Nybo, L., & Flouris, A. D. (2022). Effects of Weather Parameters on Endurance Running Performance: Discipline-specific Analysis of 1258 Races. Medicine and science in sports and exercise, 54(1), 153–161. https://doi.org/10.1249/MSS.0000000000002769
