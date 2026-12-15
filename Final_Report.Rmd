@@ -1046,6 +1046,30 @@ ggplot(xc_nirca, aes(x = competition_type, y = time_seconds / 60)) +
   )
 ```
 
+```{r}
+track_400_800 = only_run %>%
+  mutate(
+    round_type = case_when(
+      is.na(event_type) | trimws(event_type) == "" ~ "Non-Finals",
+      event_type == "Finals" ~ "Finals"
+    ),
+    round_type = factor(round_type, levels = c("Non-Finals", "Finals"))
+  ) %>%
+  filter(
+    sport_name %in% c("Indoor Track", "Outdoor Track"),
+    event_name %in% c("400m", "800m"),
+    !is.na(round_type)
+  )
+
+ggplot(track_400_800, aes(x = round_type, y = time_seconds)) +
+  geom_boxplot() +
+  facet_wrap(~ sport_name + event_name, scales = "free_y", ncol = 2) +
+  labs(
+    title = "Indoor & Outdoor Track Performance: Non-Finals vs. Finals (400m & 800m)",
+    x = "Round Type",
+    y = "Race Time (Seconds)"
+  )
+```
 
 
 ### 3.4 Qualitative Analysis
