@@ -716,7 +716,7 @@ ggplot(
     x = "Temperature Category",
     y = "Average Standardized Race Time",
     fill = "Humidity",
-    title = "Figure _: Standardized Race Time by Temperature and Humidity")
+    title = "Figure 11: Standardized Race Time by Temperature and Humidity")
 ```
 
 As shown in Figure _, the combined relationship between temperature and humidity is clearest in long-distance events, where all twelve temperature-humidity combinations meet the 30-result threshold. Across every temperature category in long-distance races, low humidity is associated with the fastest average standardized times (ranging from -0.252 in cold conditions to -0.047 in hot conditions), whereas moderate and high humidity generally correspond to slower performances. Within each humidity level, warmer temperatures also tend to shift average standardized times upward; for instance, under moderate humidity, average standardized time increases steadily from -0.218 in cold conditions and -0.144 in cool conditions to 0.113 in mild conditions and 0.248 in hot conditions. One exception is cold, high-humidity conditions (0.327 across 745 results from 4 meets), which is noticeably slower than cool, high-humidity conditions (-0.062).
@@ -752,7 +752,7 @@ ggplot(temp_wind_summary, aes(x = wind_group, y = avg_time)) +
   labs(
     x = "Wind Speed (MPH)",
     y = "Average Standardized Race Time",
-    title = "Figure _: Long-Distance Race Time by Wind Speed and Temperature"
+    title = "Figure 12: Long-Distance Race Time by Wind Speed and Temperature"
   )
 ```
 
@@ -778,7 +778,7 @@ ggplot(temp_summary, aes(x = temp_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure 11: Standardized Race Time by Temperature Group")
+  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure 13: Standardized Race Time by Temperature Group")
 ```
 
 
@@ -802,7 +802,7 @@ ggplot(humidity_summary, aes(x = humidity_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure 12: Standardized Race Time by Relative Humidity")
+  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure 14: Standardized Race Time by Relative Humidity")
 ```
 
 The relationship between humidity and standardized race time differs across distance categories. Long-distance performances remain relatively close to the event average across most humidity intervals, with somewhat higher standardized times at the highest humidity levels. Middle-distance results show a pronounced positive spike near 32.5% humidity, followed by substantially lower standardized times at higher humidity levels. Short-distance results also exhibit an unusually high average standardized time near 32.5% humidity, while most other intervals remain close to or below zero. These patterns do not suggest a consistent relationship between increasing humidity and slower performance, but they identify several unusual intervals that may be influenced by individual meets.
@@ -825,7 +825,7 @@ ggplot(wind_summary, aes(x = wind_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure 13: Standardized Race Time by Wind Speed")
+  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure 15: Standardized Race Time by Wind Speed")
 ```
 
 Wind speed shows different patterns across the three distance categories. Long-distance events exhibit a generally decreasing trend in standardized race times as wind speed increases, suggesting that higher recorded wind speeds are associated with faster relative performances in this sample. However, this pattern is irregular and does not necessarily indicate that wind improves performance. Middle-distance events show unusually high standardized times at very low wind speeds, followed by values closer to zero as wind speed increases. Short-distance events display a similar positive spike at low wind speeds, while most remaining intervals fluctuate around or below zero. Because wind direction relative to runners is not accounted for, and several unusual values occur within specific intervals, these findings should be interpreted cautiously.
@@ -897,7 +897,7 @@ only_run %>%
   ggplot(aes(x = altitude_category, y = standardized_time)) + 
   geom_boxplot() + 
   labs( 
-    title = "Figure 14: Athlete Performance Across Race Altitude", 
+    title = "Figure 16: Athlete Performance Across Race Altitude", 
     x = "Race Altitude Category", 
     y = "Standardized Time" 
   )
@@ -927,7 +927,7 @@ ggplot(
     ylim = quantile(only_run$standardized_time, c(0.01, 0.99), na.rm = TRUE)
   ) +
   labs(
-    title = "Figure 15: Standardized Race Performance vs. Elevation Loss",
+    title = "Figure 17: Standardized Race Performance vs. Elevation Loss",
     x = "Race Elevation Loss",
     y = "Standardized Time"
   ) + 
@@ -954,7 +954,7 @@ ggplot(
     ylim = quantile(only_run$standardized_time, c(0.01, 0.99), na.rm = TRUE)
   ) +
   labs(
-    title = "Figure 16: Standardized Race Performance vs. Elevation Loss",
+    title = "Figure 18: Standardized Race Performance vs. Elevation Loss",
     x = "Race Elevation Loss",
     y = "Standardized Time"
   ) + 
@@ -984,7 +984,7 @@ ggplot(
     ylim = c(-2,3)
   ) +
   labs(
-    title = "Figure 17: Athelete Performance Across Teams",
+    title = "Figure 19: Athelete Performance Across Teams",
     subtitle = "Universities ranked by median standardized time",
     x = NULL,
     y = "Stanardized Time"
@@ -1015,7 +1015,7 @@ ggplot(xc_monthly, aes(x = month, y = mean_time, color = gender, group = gender)
   geom_point(size = 2) +
   facet_wrap(~event_name) +
   labs(
-    title = "Figure 18: Average Cross Country Performances by Month (2003-2025)",
+    title = "Figure 20: Average Cross Country Performances by Month (2003-2025)",
     x = "Month",
     y = "Average Race Time (Minutes)",
     color = "Gender"
@@ -1044,7 +1044,7 @@ ggplot(track_monthly, aes(x = month, y = mean_time, color = gender, linetype = s
   geom_point(size = 2) +
   facet_wrap(~event_name, scales = "free_y") +
   labs(
-    title = "Figure 19: Average Track Performances by Month (2004-2026)",
+    title = "Figure 21: Average Track Performances by Month (2004-2026)",
     x = "Month",
     y = "Average Race Time (Seconds)",
     color = "Gender",
@@ -1083,7 +1083,7 @@ ggplot(xc_stakes, aes(x = stake_category, y = time_seconds / 60)) +
     scales = "free_y",
     labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))) +
   labs(
-    title = "Figure 20: Cross Country Performance by Race Stakes",
+    title = "Figure 22: Cross Country Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Minutes)",
   )
@@ -1118,7 +1118,7 @@ ggplot(sprint_stakes, aes(x = stake_category, y = time_seconds)) +
     scales = "free_y",
     ) +
   labs(
-    title = "Figure 21: Track Performance by Race Stakes",
+    title = "Figure 23: Track Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Seconds)",
   )
@@ -1148,7 +1148,7 @@ ggplot(xc_nirca, aes(x = time_seconds / 60, fill = competition_type)) +
   facet_wrap(~event_name, scales = "free", labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))
   ) +
   labs(
-    title = "Figure 22: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
+    title = "Figure 24: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
     x = "Race Time (Minutes)",
     y = "Density",
     fill = "Competition Type"
@@ -1177,7 +1177,7 @@ ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
   geom_density(alpha=0.4) +
   facet_wrap(event_name ~ sport_name, scales = "free", ncol = 2) +
   labs(
-    title = "Figure 23: Indoor & Outdoor Track, Non-Finals vs. Finals (400m & 800m)",
+    title = "Figure 25: Indoor & Outdoor Track, Non-Finals vs. Finals (400m & 800m)",
     x = "Race Time (Seconds)",
     y = "Density",
     fill = "Round Type"
