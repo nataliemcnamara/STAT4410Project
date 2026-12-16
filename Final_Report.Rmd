@@ -1096,7 +1096,7 @@ The distributions in Figure 22 show that non-NIRCA races feature faster typical 
   
 One final analysis concerns that of the `event_type` variable, which is suited particularly for the sport of track. Due to the short distance of races, track events are often run multiple times in a meet, where top athletes qualify for future rounds. Events that are the final round are designated "Finals", and it is worth exploring whether times are generally faster in the last round with final race placement at stake. To give an idea of this, a couple of events (400m and 800m) shared between indoor and outdoor were selected for analysis in Figure 22, which displays performance distributions in these events, grouped by round designation.
 
-```{r}
+```{r echo=FALSE}
 track_400_800 = only_run %>%
   mutate(
     round_type = case_when(
