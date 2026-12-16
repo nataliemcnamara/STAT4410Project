@@ -758,78 +758,6 @@ ggplot(temp_wind_summary, aes(x = wind_group, y = avg_time)) +
 
 Figure __ separates the role of temperature from wind speed more clearly than examining wind speed alone. Across wind-speed intervals, temperature category sets a distinct performance baseline: cold and cool long-distance races generally average faster-than-average times (mostly below zero), mild races stay close to or slightly above zero (ranging from -0.036 to 0.211), and hot races are predominantly slower (mostly between 0.133 and 0.345 across 0–12 MPH). Within each temperature category, however, wind speed does not exhibit a consistent directional trend. The sharpest extremes at high wind speeds—such as -0.420 in cool conditions at 20–22 MPH (551 results from a single meet) and 0.637 to 0.641 in hot conditions at 14–18 MPH (two to three meets)—stem from small numbers of competitions. Because wind direction relative to runners is not recorded in the dataset, these wind-speed fluctuations should continue to be interpreted cautiously.
 
-
-##### Temperature and Running Performance
-
-We first examined the relationship between temperature and standardized race time across the three distance categories. Because higher standardized values indicate slower performances relative to the event average, an upward trend would suggest an association between warmer temperatures and slower race times. Comparing the three distance categories allows us to explore whether this relationship differs by race length.
-
-
-```{r echo=FALSE}
-temp_summary = weather_run %>%
-  mutate(temp_group = floor(temperature / 5) * 5) %>%
-  group_by(distance_category, temp_group) %>%
-  summarise(
-    avg_time = mean(standardized_time, na.rm = TRUE),
-    n = n(),
-    .groups = "drop") %>%
-  filter(n >= 30)
-
-ggplot(temp_summary, aes(x = temp_group, y = avg_time)) +
-  geom_line() +
-  geom_point() +
-  facet_wrap(~distance_category) +
-  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure 13: Standardized Race Time by Temperature Group")
-```
-
-
-The relationship between temperature and standardized performance appears to vary across race distances. Long-distance events show a generally increasing trend in standardized times at warmer temperatures, suggesting that higher temperatures may be associated with slower relative performances. However, this relationship is not consistent across all intervals. Short-distance performances fluctuate around zero without a clear overall trend. Middle-distance results show a particularly large positive spike near 67.5°F, indicating substantially slower-than-average performances within that interval. This unusual value warrants further investigation to determine whether it reflects a broader weather-related pattern or results from a small number of meets.
-
-##### Humidity and Running Performance
-
-Next, we examined whether relative humidity is associated with standardized race times. Higher humidity can influence the body's ability to dissipate heat, potentially affecting performance during prolonged exercise. By comparing the three distance categories, we aim to identify whether longer races exhibit different patterns from shorter events as humidity increases.
-
-```{r echo=FALSE}
-humidity_summary = weather_run %>%
-  mutate(humidity_group = floor(humidity / 5) * 5) %>%
-  group_by(distance_category, humidity_group) %>%
-  summarise(
-    avg_time = mean(standardized_time, na.rm = TRUE),
-    n = n(),
-    .groups = "drop") %>%
-  filter(n >= 30)
-
-ggplot(humidity_summary, aes(x = humidity_group, y = avg_time)) +
-  geom_line() +
-  geom_point() +
-  facet_wrap(~distance_category) +
-  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure 14: Standardized Race Time by Relative Humidity")
-```
-
-The relationship between humidity and standardized race time differs across distance categories. Long-distance performances remain relatively close to the event average across most humidity intervals, with somewhat higher standardized times at the highest humidity levels. Middle-distance results show a pronounced positive spike near 32.5% humidity, followed by substantially lower standardized times at higher humidity levels. Short-distance results also exhibit an unusually high average standardized time near 32.5% humidity, while most other intervals remain close to or below zero. These patterns do not suggest a consistent relationship between increasing humidity and slower performance, but they identify several unusual intervals that may be influenced by individual meets.
-
-##### Wind Speed and Running Performance
-
-Finally, we examined the relationship between wind speed and standardized race time. Unlike temperature and humidity, the influence of wind may depend heavily on its direction relative to the runner, as headwinds and tailwinds can have different effects on performance. Although our analysis uses wind speed rather than runner-relative wind direction, the visualization provides an initial opportunity to examine whether performance patterns vary across race distances as wind speed changes.
-
-```{r echo=FALSE}
-wind_summary = weather_run %>%
-  mutate(wind_group = floor(wind_speed / 2) * 2) %>%
-  group_by(distance_category, wind_group) %>%
-  summarise(
-    avg_time = mean(standardized_time, na.rm = TRUE),
-    n = n(),
-    .groups = "drop") %>%
-  filter(n >= 30)
-
-ggplot(wind_summary, aes(x = wind_group, y = avg_time)) +
-  geom_line() +
-  geom_point() +
-  facet_wrap(~distance_category) +
-  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure 15: Standardized Race Time by Wind Speed")
-```
-
-Wind speed shows different patterns across the three distance categories. Long-distance events exhibit a generally decreasing trend in standardized race times as wind speed increases, suggesting that higher recorded wind speeds are associated with faster relative performances in this sample. However, this pattern is irregular and does not necessarily indicate that wind improves performance. Middle-distance events show unusually high standardized times at very low wind speeds, followed by values closer to zero as wind speed increases. Short-distance events display a similar positive spike at low wind speeds, while most remaining intervals fluctuate around or below zero. Because wind direction relative to runners is not accounted for, and several unusual values occur within specific intervals, these findings should be interpreted cautiously.
-
 ##### Investigation of Unusual Weather-Performance Patterns
 
 After examining the three weather-performance visualizations, we investigated selected intervals with unusually high or low average standardized times. Because multiple athletes may compete at the same meet under similar environmental conditions, we examined both the number of individual race results and the number of distinct meets contributing to these intervals. This helps determine whether unusual patterns are supported by multiple competitions or are concentrated within a single meet.
@@ -1263,6 +1191,65 @@ Mantzios, K., Ioannou, L. G., Panagiotaki, Z., Ziaka, S., Périard, J. D., Racin
 
 ## Appendix
 
+### RQ1: Individual Weather Variable Visualizations
+
+Figure ___ displays average standardized race times across five-degree temperature intervals containing at least 30 results for each distance category. Long-distance times generally trend slower at warmer temperatures, short-distance times fluctuate around zero, and middle-distance times show a single-meet spike near 67.5°F.
+
+```{r echo=FALSE}
+temp_summary = weather_run %>%
+  mutate(temp_group = floor(temperature / 5) * 5) %>%
+  group_by(distance_category, temp_group) %>%
+  summarise(
+    avg_time = mean(standardized_time, na.rm = TRUE),
+    n = n(),
+    .groups = "drop") %>%
+  filter(n >= 30)
+
+ggplot(temp_summary, aes(x = temp_group, y = avg_time)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~distance_category) +
+  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure _: Standardized Race Time by Temperature Group")
+```
+
+Figure ____ displays average standardized race times across five-percentage-point relative humidity intervals containing at least 30 results for each distance category. Long-distance times remain close to the event average with slightly slower results at the highest humidity levels, while middle- and short-distance events exhibit sharp spikes near 32.5% humidity that reflect observations concentrated within a small number of meets.
+
+```{r echo=FALSE}
+humidity_summary = weather_run %>%
+  mutate(humidity_group = floor(humidity / 5) * 5) %>%
+  group_by(distance_category, humidity_group) %>%
+  summarise(
+    avg_time = mean(standardized_time, na.rm = TRUE),
+    n = n(),
+    .groups = "drop") %>%
+  filter(n >= 30)
+
+ggplot(humidity_summary, aes(x = humidity_group, y = avg_time)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~distance_category) +
+  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure _: Standardized Race Time by Relative Humidity")
+```
+
+Figure _____ displays average standardized race times across two-MPH wind-speed intervals containing at least 30 results for each distance category. Long-distance times show an irregular downward trend at higher recorded wind speeds, whereas middle- and short-distance events show spikes at low wind speeds, though runner-relative wind direction is not recorded in the dataset.
+
+```{r echo=FALSE}
+wind_summary = weather_run %>%
+  mutate(wind_group = floor(wind_speed / 2) * 2) %>%
+  group_by(distance_category, wind_group) %>%
+  summarise(
+    avg_time = mean(standardized_time, na.rm = TRUE),
+    n = n(),
+    .groups = "drop") %>%
+  filter(n >= 30)
+
+ggplot(wind_summary, aes(x = wind_group, y = avg_time)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~distance_category) +
+  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure _: Standardized Race Time by Wind Speed")
+```
+
 Figure _ below shows the average season progressions across all the major events in indoor track.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
@@ -1314,3 +1301,5 @@ ggplot(outdoor_monthly, aes(x = month, y = mean_time, color = gender, group = ge
     color = "Gender"
   )
 ```
+
+
