@@ -386,7 +386,7 @@ kable(
 
 Table 1 above reveals there are four combinations of race classification: NIRCA-only (regular season), NIRCA regionals, NIRCA nationals, and non-NIRCA (races not governed by NIRCA, which can include NCAA and other road races). To best visualize this, Figure 1 below shows the proportion of race entries categorized by each meet stakes combination. Regular season NIRCA competitions account for the largest share of entries, followed by NIRCA Nationals, non-NIRCA open meets, and NIRCA Regionals.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 stakes_summary_class = stakes_summary %>%
   mutate(
     stake_category = case_when(
