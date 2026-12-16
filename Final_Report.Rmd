@@ -618,16 +618,7 @@ only_run %>%
     subtitle = "States with more than 500 observations",
     x = NULL,
     y = "Number of Races"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    plot.title = element_text(face = "bold", size = 14),
-    plot.subtitle = element_text(color = "gray40"),
-    panel.grid.major.y = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text.y = element_text(size = 9),
-    axis.title.x = element_text(face = "bold")
-  )
+  ) 
 ```
 
 For the "Gender" variable, we have a `gender_1` variable which contains every single individual athletes gender. We can see that males make up about 63.22% of all the runners in this data set, and females the remaining 36.78% of runners. We also have a simple graph showing the two differences. This will be important information to be aware of as we dive into research questions.
@@ -935,10 +926,7 @@ ggplot(
     subtitle = "Universities ranked by median standardized time",
     x = NULL,
     y = "Standardized Time"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(plot.title = element_text(face = "bold", size = 14), plot.subtitle = element_text(color = "gray"),
-        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+  ) 
 ```
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
