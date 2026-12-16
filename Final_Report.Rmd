@@ -760,11 +760,17 @@ Figure __ separates the role of temperature from wind speed more clearly than ex
 
 ##### Investigation of Unusual Weather-Performance Patterns
 
-After examining the three weather-performance visualizations, we investigated selected intervals with unusually high or low average standardized times. Because multiple athletes may compete at the same meet under similar environmental conditions, we examined both the number of individual race results and the number of distinct meets contributing to these intervals. This helps determine whether unusual patterns are supported by multiple competitions or are concentrated within a single meet.
+After examining the combined weather visualizations (Figure _ and Figure _ ) alongside the individual weather plots in the Appendix (Figures _ _ _ , ____, and _____), we investigated selected intervals with unusually high or low average standardized times. Because multiple athletes may compete at the same meet under similar environmental conditions, we examined both the number of individual race results and the number of distinct meets contributing to these intervals. This helps determine whether unusual patterns are supported by multiple competitions or are concentrated within a single meet.
 
 Further investigation revealed that several unusual spikes in our weather-performance visualizations were concentrated within individual meets. Of the eight intervals examined, three contained results from only one meet. Most notably, the middle-distance spikes observed at temperatures of 65–70°F, humidity levels of 30–35%, and wind speeds of 0–2 each contained 46 race results from a single meet, with an identical average standardized time of 1.208. This strongly suggests that the same competition may be responsible for all three unusual patterns rather than three separate weather-related effects.
 
 Other intervals also showed substantial concentration within individual meets. For example, the short-distance wind-speed interval of 2–4 contained 33 results from one meet, while 95.2% of the 580 long-distance results in the 20–22 wind-speed interval came from a single competition. In contrast, the long-distance humidity interval of 95–100% included 585 results across 10 meets, with no individual meet contributing more than 26.2% of observations. These findings demonstrate that the number of race results alone does not necessarily indicate how broadly a pattern is represented across competitions. Because athletes competing at the same meet may share weather conditions and other race characteristics, apparent relationships should be interpreted cautiously, particularly when observations are concentrated within a small number of meets.
+
+##### Summary of Exploratory Weather Findings
+
+Overall, our exploratory analysis indicates that the relationships between weather conditions and running performance vary across race distances and are clearest in long-distance events, where weather data are most complete. Across temperature categories in long-distance races, warmer temperatures and higher humidity levels generally correspond to slower average standardized times, while low humidity is consistently associated with the fastest performances (Figure _ ). When wind speed is examined alongside temperature in long-distance races, temperature category establishes a clear performance baseline—with cold and cool races averaging faster times than mild and hot races—whereas wind speed fluctuates within each temperature group without a consistent directional trend (Figure _ _). Short- and middle-distance events show far fewer valid weather combinations and no consistent pattern across temperature and humidity pairings.
+
+At the same time, these exploratory patterns must be interpreted cautiously. Several of the sharpest spikes in both the combined and individual weather visualizations are concentrated within one to four meets, suggesting that specific competition characteristics may drive apparent extremes rather than broader weather effects. Combined with the smaller sample sizes in outdoor track events, uneven coverage across extreme temperatures, and unmeasured factors such as runner-relative wind direction and course terrain, these results highlight observable associations in the data without establishing direct causal effects.
 
 ### RQ2: Altitude, Elevation, and Team Location Exploration
 
@@ -1112,20 +1118,6 @@ ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
   )
 ```
 Compared with previous analyses, clear trends are more difficult to spot here. There is general overlap in all of the curves, but the trends are different between sports. Indoor track sees its non-Finals density curves shifted to the left and more tightly concentrated compared with the Finals curves, indicating times are generally faster in the non-Finals rounds in indoor track. There is less of a difference between the curves in the outdoor track events, with slightly more concentrated curves around the peaks for the Finals curves, simply indicating there is less variability in Finals round times. The peaks between the non-Finals and Finals rounds, however, are nearly the same, so it cannot be definitively concluded whether times are faster in either round.
-
-### 3.4 Qualitative Analysis
-
-### RQ1: Weather Conditions and Running Performance
-
-Our preliminary analysis suggests that the relationships between weather conditions and running performance may differ across race distances, although no consistent pattern emerged across all three weather variables. Long-distance events generally showed higher standardized race times at warmer temperatures, suggesting an association between increasing temperature and slower relative performance. However, short-distance results fluctuated without a clear temperature-related trend, while middle-distance events exhibited several unusually large spikes. Humidity and wind speed also showed varying relationships across distance categories, but neither demonstrated a consistent association with slower performance as conditions increased.
-
-Further investigation revealed that several of the most pronounced patterns were heavily influenced by individual meets. In particular, the middle-distance spikes for temperature, humidity, and wind speed each contained 46 race results from a single meet, with an identical average standardized time of 1.208. Additionally, 95.2% of the 580 long-distance results in the 20–22 wind-speed interval came from one meet. These findings suggest that some apparent weather-related patterns may reflect characteristics of specific competitions rather than broader relationships between weather and performance.
-
-Overall, our findings provide preliminary evidence that weather conditions may be associated with running performance differently across race distances, but the strength and direction of these relationships remain uncertain. In our final analysis, we plan to investigate these relationships more systematically while accounting for differences between meets and other factors that may influence race times. This will help us determine whether the patterns observed in our exploratory visualizations persist after considering potential confounding variables.
-
-
-
-
 
 
 \newpage
