@@ -1165,7 +1165,7 @@ Missing values were not simply limited to weather variables; one limitation of t
 
 ### 5.2 Future Work
 
-
+There are several avenues for future research that would build directly on the findings of this study. For weather conditions, future work could examine temperature and wind speed more closely to determine whether there is a threshold at which colder temperatures or stronger wind resistance stop being favorable and begin to slow runners down. Although cold and cool long-distance races generally averaged faster-than-average times in our dataset, more extreme combinations of low temperatures and high wind speeds may eventually create conditions that are too cold or produce too much wind pushback to benefit performance. In addition, future analyses could incorporate a larger volume of outdoor weather data for short- and middle-distance events. Expanding the sample for these distances would help clarify whether weather conditions truly have a minimal effect because the races are brief, or whether clearer performance trends emerge when more observations and meets are available.
   
 \newpage 
   
