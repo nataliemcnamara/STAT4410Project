@@ -1231,7 +1231,7 @@ Further investigation revealed that several of the most pronounced patterns were
 
 Overall, our findings provide preliminary evidence that weather conditions may be associated with running performance differently across race distances, but the strength and direction of these relationships remain uncertain. In our final analysis, we plan to investigate these relationships more systematically while accounting for differences between meets and other factors that may influence race times. This will help us determine whether the patterns observed in our exploratory visualizations persist after considering potential confounding variables.
 
-### RQ2: Altitude, Elevation, and Team Location Exploration
+
 
 
 
@@ -1246,15 +1246,18 @@ Overall, our findings provide preliminary evidence that weather conditions may b
 
 ### RQ2: Altitude, Elevation, and Team Location Exploration
 
-
+It is important that we understand how outside factors such as altitude, climate, and team locations can affect the performance of the athletes. The most important factor of these is the altitude, which showed to be a significant factor on race times for these athletes. This is largely due to the altitude of the race locations versus likely the altitude of the runner's training location. Either way, it is clear altitude effects every race measured. The climate, more specifically the elevation loss and gain, do not appear to have a significant impact on the runner's times. While there was clear evidence of different times for different elevation loss and gain levels, the variance at basically every single level for both had so much variation that the relationship between elevation and runner times were not very strong at all. Similarly, the locations/schools of the runner's training location had some impact, but not significant impact. Schools such as the University of Connecticut and University of Delaware had the most successful runners via median levels, but ultimately it appeared that most schools/locations were not so significant on the athletes performances, more so the individual athlete's training regimes are likely much more significant. Overall, the analysis of these three factors has allowed us to better understand how altitude, climate, and team locations effects runner's times.
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
 It is crucial to understand both the circumstances surrounding race day as well as the characteristics inherent to a race. These characteristics include the type and classification of a race, which can have differing physical and mental impacts on athletes depending on the sport and event. The time in the season of which a race occurs will also inherently have an impact - races gain increased importance as the season wears on, and theoretically, athletes will strive to improve as a result. In the data visualizations for our third research question, we sought to identify trends that may indicate correlations between race stakes and athlete performance. Specifically, one might hypothesize that the greater the stakes, the faster the times.
 
 
-### 4.2 Findings of Note
+### 4.2 Interesting/Unexpected Findings
 
+### RQ2: Altitude, Elevation, and Team Location Exploration
+
+One of the unexpected findings within the analysis was the result of the elevation loss and gain effects as well as the location/school the runner's came from. The reason it was unexpected is just that we thought those two factors would be much more significant on the results. The elevation factors were certainly lacking in overall data, as there were a majority of the races without elevation recorded. However, the expectation was that those that did have elevation changes recorded would be effected much more largely than the very weak relationship that was found with elevation and race times. In terms of the location/school for each runner time, the thought was that there would be more significant variance in race times among schools than was shown, and that was interesting to uncover. 
 
 
 ### 4.3 Challenges and Limitations in Analysis
