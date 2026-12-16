@@ -918,10 +918,10 @@ ggplot(
     ylim = c(-2,3)
   ) +
   labs(
-    title = "Figure 19: Athelete Performance Across Teams",
+    title = "Figure 19: Athlete Performance Across Teams",
     subtitle = "Universities ranked by median standardized time",
     x = NULL,
-    y = "Stanardized Time"
+    y = "Standardized Time"
   ) +
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(face = "bold", size = 14), plot.subtitle = element_text(color = "gray"),
@@ -985,7 +985,7 @@ ggplot(track_monthly, aes(x = month, y = mean_time, color = gender, linetype = s
     linetype = "Sport"
   )
 ```
-While there were clear declines in times across the season for cross country, the same cannot be said of indoor track, where average result times experience an upward trend as the season wears on. Outdoor track, however, sees clear declines across the events, taking out the rare Janurary outliers. The nature of a smaller indoor track causes runners to make more turns than on an outdoor track, which can build up fatigue and explain both slower times and lack of improvement across the season (Huebsch, 2017). The presence of weather/wind may also play a factor in producing more favorable times in outdoor track. These patterns suggest that the relationship between time of season and athletic performance varies between running sports. While late-season races generally appear to produce faster results in cross country and outdoor track, indoor track demonstrates a more complicated relationship, particularly among shorter-distance events.
+While there were clear declines in times across the season for cross country, the same cannot be said of indoor track, where average result times experience an upward trend as the season wears on. Outdoor track, however, sees clear declines across the events, taking out the rare Janurary outliers. These patterns suggest that the relationship between time of season and athletic performance varies between running sports. While late-season races generally appear to produce faster results in cross country and outdoor track, indoor track demonstrates a more complicated relationship, particularly among shorter-distance events.
   
 
 The next step in exploring potential effects of race stakes is looking at performances across the different race classifications. "Race classification" denotes the level and importance of a race, beginning with Regular Season and followed by Regionals and Nationals. Figure 20 maps out the distributions of performances across the two major events in cross country according to these classifications. All of these classifications fall under the NIRCA umbrella - that is, all of the represented performances came from club-only meets.
@@ -1022,6 +1022,8 @@ ggplot(xc_stakes, aes(x = stake_category, y = time_seconds / 60)) +
     y = "Race Time (Minutes)",
   )
 ```
+The plots above show clear declines from regular meets to nationals; average race times decreased by approximately 3.8% for the 6000m and 4.4% for the 8000m from Regular meets to Nationals. The distributions are also noticeably tighter, especially at nationals.
+
 
 A similar visualization was developed in Figure 21 for track; due to the volume of events, certain events from across the spectrum of distances were chosen to best represent the range of distances in the sport. This includes a short sprint (100m), a long sprint (400m), and a middle distance (1500m). Furthermore, the "Regional" classification does not exist for track in this dataset, so only performances in Regular Season vs. Championship meets could be compared here.
 
@@ -1057,7 +1059,7 @@ ggplot(sprint_stakes, aes(x = stake_category, y = time_seconds)) +
     y = "Race Time (Seconds)",
   )
 ```
-When comparing performances across race classifications in both Figures 20 and 21, there are visible declines across both sports in the average times and distribution centers from regular season races to national races. Even in an event like the 100m where the margin of improvement is small, the median and distribution are visibly lower for nationals. Here, there seems to be a clear correlation between faster times and heightened race stakes - championship performances not only tend to have faster times, but the distributions are more compact, indicating that athletes are all attempting to run their best. The mental effect of knowing it is a championship race may play a part in this clear showing of stronger performances, though cumulative training over time must again be accounted for when determining why performances are strong.  
+Again, all events experienced improvements in times from regular season to nationals; average race times decreased by approximately 1.5% in the 100m, 4.8% in the 400m, and 5.7% in the 1500m from Regular meets to Nationals. Naturally, declines are greater for the longer distances. However, even in an event like the 100m where the margin of improvement is small, the median and distribution are visibly lower at nationals. Here, there seems to be a clear correlation between faster times and heightened race stakes - championship performances not only tend to have faster times, but the distributions are more compact.
   
   
 In exploring race stakes, it is also necessary to compare performance distributions between NIRCA and non-NIRCA races. NIRCA races include club-only amateur collegiate athletes, while non-NIRCA races can be hosted by other governing bodies such as the NCAA. This means that, in non-NIRCA races, amateur athletes may be competing against high-level NCAA athletes. Among the two major races in the sport of cross country, performance distributions are compared between NIRCA and non-NIRCA races in Figure 22.
@@ -1088,7 +1090,7 @@ ggplot(xc_nirca, aes(x = time_seconds / 60, fill = competition_type)) +
     fill = "Competition Type"
   )
 ```
-The distributions in Figure 22 show that non-NIRCA races feature faster typical times and a tighter spread than NIRCA races. Specifically, the non-NIRCA curves sit slightly further to the left - indicating faster overall performances - and form taller, narrower peaks, which shows that finishing times are more tightly clustered together rather than spread out. Non-NIRCA races are often hosted by NCAA schools - amateur club athletes can compete in these races if no NIRCA race is available and nearby for them to participate in. Thus, it is possible to conclude that the presence of high-caliber athletes may push the club athletes represented in this dataset to perform better, potentially explaining the visibly lower, compact distributions in comparison with NIRCA-only races.  
+The distributions in Figure 22 show that non-NIRCA races feature faster typical times and a tighter spread than NIRCA races. Specifically, the non-NIRCA curves sit slightly further to the left - indicating faster overall performances - and form taller, narrower peaks, which shows that finishing times are more tightly clustered together rather than spread out. It should be noted that Non-NIRCA races are often hosted by NCAA schools - amateur club athletes can compete in these races if no NIRCA race is available and nearby for them to participate in. Thus, it is possible to conclude that the presence of high-caliber athletes may push the club athletes represented in this dataset to perform better, potentially explaining the visibly lower, compact distributions in comparison with NIRCA-only races.  
   
 One final analysis concerns that of the `event_type` variable, which is suited particularly for the sport of track. Due to the short distance of races, track events are often run multiple times in a meet, where top athletes qualify for future rounds. Events that are the final round are designated "Finals", and it is worth exploring whether times are generally faster in the last round with final race placement at stake. To give an idea of this, a couple of events (400m and 800m) shared between indoor and outdoor were selected for analysis in Figure 23, which displays performance distributions in these events, grouped by round designation.
 
@@ -1117,7 +1119,7 @@ ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
     fill = "Round Type"
   )
 ```
-Compared with previous analyses, clear trends are more difficult to spot here. There is general overlap in all of the curves, but the trends are different between sports. Indoor track sees its non-Finals density curves shifted to the left and more tightly concentrated compared with the Finals curves, indicating times are generally faster in the non-Finals rounds in indoor track. There is less of a difference between the curves in the outdoor track events, with slightly more concentrated curves around the peaks for the Finals curves, simply indicating there is less variability in Finals round times. The peaks between the non-Finals and Finals rounds, however, are nearly the same, so it cannot be definitively concluded whether times are faster in either round.
+Compared with previous analyses, clear trends are more difficult to spot here. There is general overlap in all of the curves, but the trends are different between sports. Indoor track sees its non-Finals density curves shifted to the left and more tightly concentrated compared with the Finals curves. These events see a much greater spread in comparison with outdoor track, where the curves are more concentrated around the peaks. However, the shapes of the curves in outdoor track are very similar across both events, indicating that improvement is not immediately apparent from non-Final rounds to Finals.
 
 
 \newpage
@@ -1134,7 +1136,9 @@ It is important that we understand how outside factors such as altitude, climate
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
-It is crucial to understand both the circumstances surrounding race day as well as the characteristics inherent to a race. These characteristics include the type and classification of a race, which can have differing physical and mental impacts on athletes depending on the sport and event. The time in the season of which a race occurs will also inherently have an impact - races gain increased importance as the season wears on, and theoretically, athletes will strive to improve as a result. In the data visualizations for our third research question, we sought to identify trends that may indicate correlations between race stakes and athlete performance. Specifically, one might hypothesize that the greater the stakes, the faster the times.
+Across comprehensive analysis of the types of "stakes" in a race, the evidence suggests that heightened race stakes do push athletes to perform better, though the strength of this effect depends on the specific context of the competition. Perhaps the strongest evidence comes from comparison of race stakes across the season as a whole. Performance steadily improves in cross country and outdoor track as regular-season meets give way to championship races. When examining formal race classifications, the impact of higher stakes becomes unmistakable: times drop substantially from regular-season meets to Regionals and Nationals in both cross country (by 3.8% to 4.4%) and track (by 1.5% to 5.7%), accompanied by noticeably tighter performance distributions. Similarly, competing in non-NIRCA meets - where amateur club runners often race alongside high-caliber NCAA athletes - produces faster typical times and narrower spreads than NIRCA-only meets. This would indicate that stronger competition elevates performance. Though results were mixed at the smaller round-level in track within the same meet, there was still evidence of slightly tighter concentrations in the Finals times of outdoor track, indicating that more athletes were running faster times in the round that matters the most.
+
+It would seem that the mental effect of knowing it is a championship race or the physical effect of being surrounded by strong athletes play a part in this clear showing of faster running performances. While cumulative training over time must be accounted in determining why we see faster times, this data suggests that heightened stakes of the race are still strongly correlated with improved performance.
 
 
 ### 4.2 Interesting/Unexpected Findings
@@ -1146,6 +1150,10 @@ One of the most unexpected findings in the weather analysis was that higher wind
 ### RQ2: Altitude, Elevation, and Team Location Exploration
 
 One of the unexpected findings within the analysis was the result of the elevation loss and gain effects as well as the location/school the runner's came from. The reason it was unexpected is just that we thought those two factors would be much more significant on the results. The elevation factors were certainly lacking in overall data, as there were a majority of the races without elevation recorded. However, the expectation was that those that did have elevation changes recorded would be effected much more largely than the very weak relationship that was found with elevation and race times. In terms of the location/school for each runner time, the thought was that there would be more significant variance in race times among schools than was shown, and that was interesting to uncover. 
+
+### RQ3: Exploring Race Context through Classifications and Characteristics
+
+While we generally saw improvements across the season as stakes went up, it was surprising to see that the sport of indoor track was the only sport that did not consistently exhibit this trend. Given the lack of weather variables and terrain potentially impacting times, one might hypothesize that indoor track would see the most improvements out of any sport due to the controlled environment. However, the nature of a smaller indoor track causes runners to make more turns than on an outdoor track, which can build up fatigue and explain both slower times and lack of improvement across the season (Huebsch, 2017). Furthermore, indoor track falls during a time where many athletes are in the thick of training in the anticipation of outdoor track in the spring, which sometimes sees priority over running indoors. Although athletes would certainly be trying their best at some of the most "important" meets of the season, these cumulative effects and the nature of indoor track add up and could potentially explain this surprising trend.
 
 
 ### 4.3 Challenges and Limitations in Analysis
