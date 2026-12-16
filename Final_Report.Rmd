@@ -594,19 +594,37 @@ only_run %>%
   )
 ```
 
-```{r echo=FALSE}
+Figure 8 below illustrates to us the geographic distribution of all of the observations found within the data set. It highlights each of the states that have the largest number of results recorded within the data set. This distribution of states is certainly not uniform for all states, and is instead considerably taken up by a relatively small number of states as seen in the chart. This distribution provides us the context that the observations do cover multiple states, however, the data set should not be expected represent the entire United States in this analysis as not necessarily every state is considerably effective in the number of results it records. 
+
+```{r}
 only_run %>%
   filter(!is.na(meet_state)) %>%
   count(meet_state, sort = TRUE) %>%
   filter(n > 500) %>%
   ggplot(aes(x = reorder(meet_state, n), y = n)) + 
-  geom_col() + 
+  geom_col(fill = "steelblue", width = 0.7) + 
+  geom_text(
+    aes(label = scales::label_comma()(n)),
+    hjust = -0.15,
+    size = 3
+  ) +
   coord_flip() +
-  scale_y_continuous(labels = scales::label_comma()) +
+  scale_y_continuous(labels = scales::label_comma(), 
+                     expand = expansion(mult = c(0, 0.12))) +
   labs(
     title = "Figure 8: Number of Races by State",
-    x = "State",
+    subtitle = "States with more than 500 observations",
+    x = NULL,
     y = "Number of Races"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(color = "gray40"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.y = element_text(size = 9),
+    axis.title.x = element_text(face = "bold")
   )
 ```
 
@@ -698,7 +716,7 @@ ggplot(
     x = "Temperature Category",
     y = "Average Standardized Race Time",
     fill = "Humidity",
-    title = "Figure _: Standardized Race Time by Temperature and Humidity")
+    title = "Figure 11: Standardized Race Time by Temperature and Humidity")
 ```
 
 As shown in Figure _, the combined relationship between temperature and humidity is clearest in long-distance events, where all twelve temperature-humidity combinations meet the 30-result threshold. Across every temperature category in long-distance races, low humidity is associated with the fastest average standardized times (ranging from -0.252 in cold conditions to -0.047 in hot conditions), whereas moderate and high humidity generally correspond to slower performances. Within each humidity level, warmer temperatures also tend to shift average standardized times upward; for instance, under moderate humidity, average standardized time increases steadily from -0.218 in cold conditions and -0.144 in cool conditions to 0.113 in mild conditions and 0.248 in hot conditions. One exception is cold, high-humidity conditions (0.327 across 745 results from 4 meets), which is noticeably slower than cool, high-humidity conditions (-0.062).
@@ -734,7 +752,7 @@ ggplot(temp_wind_summary, aes(x = wind_group, y = avg_time)) +
   labs(
     x = "Wind Speed (MPH)",
     y = "Average Standardized Race Time",
-    title = "Figure _: Long-Distance Race Time by Wind Speed and Temperature"
+    title = "Figure 12: Long-Distance Race Time by Wind Speed and Temperature"
   )
 ```
 
@@ -760,7 +778,7 @@ ggplot(temp_summary, aes(x = temp_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure 11: Standardized Race Time by Temperature Group")
+  labs(x = "Temperature (°F)", y = "Average Standardized Race Time", title = "Figure 13: Standardized Race Time by Temperature Group")
 ```
 
 
@@ -784,7 +802,7 @@ ggplot(humidity_summary, aes(x = humidity_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure 12: Standardized Race Time by Relative Humidity")
+  labs(x = "Relative Humidity (%)", y = "Average Standardized Race Time", title = "Figure 14: Standardized Race Time by Relative Humidity")
 ```
 
 The relationship between humidity and standardized race time differs across distance categories. Long-distance performances remain relatively close to the event average across most humidity intervals, with somewhat higher standardized times at the highest humidity levels. Middle-distance results show a pronounced positive spike near 32.5% humidity, followed by substantially lower standardized times at higher humidity levels. Short-distance results also exhibit an unusually high average standardized time near 32.5% humidity, while most other intervals remain close to or below zero. These patterns do not suggest a consistent relationship between increasing humidity and slower performance, but they identify several unusual intervals that may be influenced by individual meets.
@@ -807,7 +825,7 @@ ggplot(wind_summary, aes(x = wind_group, y = avg_time)) +
   geom_line() +
   geom_point() +
   facet_wrap(~distance_category) +
-  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure 13: Standardized Race Time by Wind Speed")
+  labs(x = "Wind Speed (MPH)", y = "Average Standardized Race Time", title = "Figure 15: Standardized Race Time by Wind Speed")
 ```
 
 Wind speed shows different patterns across the three distance categories. Long-distance events exhibit a generally decreasing trend in standardized race times as wind speed increases, suggesting that higher recorded wind speeds are associated with faster relative performances in this sample. However, this pattern is irregular and does not necessarily indicate that wind improves performance. Middle-distance events show unusually high standardized times at very low wind speeds, followed by values closer to zero as wind speed increases. Short-distance events display a similar positive spike at low wind speeds, while most remaining intervals fluctuate around or below zero. Because wind direction relative to runners is not accounted for, and several unusual values occur within specific intervals, these findings should be interpreted cautiously.
@@ -879,7 +897,7 @@ only_run %>%
   ggplot(aes(x = altitude_category, y = standardized_time)) + 
   geom_boxplot() + 
   labs( 
-    title = "Figure 14: Athlete Performance Across Race Altitude", 
+    title = "Figure 16: Athlete Performance Across Race Altitude", 
     x = "Race Altitude Category", 
     y = "Standardized Time" 
   )
@@ -887,68 +905,94 @@ only_run %>%
 
 We can see based off this box plot that the median indicates that moderate level of altitudes find an average standardization score of 0, which is about an average score in this set of race times. For both High and Low altitudes, we can see that the median hovers around -0.1 or -0.2 for both, indicating that runners tend to score slightly above average in those altitudes. For Very High altitudes, we see a median of about -0.5, which is significantly above the average score. Therefore, we can conclude that altitude of the, for the most part, is not super significant for race times aside from those with Very High altitudes.
 
-We also can look at elevation gain and elevation loss. We don't have nearly as much data on this as altitude, but still is good to understand how, if at all, the elevation gain and elevation loss is effecting the runner's performances. Figure 15 below shows how the standardized race results change based on elevation gain.
+Figures 15 and 16 examine the relationship of elevation gain and elevation loss with the standardized times. This time around, the attempt was with using a LOESS local regression curve. The results still indicate that elevation gain and loss have a weak positive association with the runner's race times. The curve does initially increase slightly for both but does smooth off quite quickly. We can see that there is quite a bit of variation in performance at basically all elevation levels. Despite removing the higher percentile outliers on either end of both the elevation gain/loss and standardized times, we are still left with large variations at each elevation levels.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+It's shown that the pattern of this curve is similar to the linear relationship we first explored. This allows us to conclude that the elevation loss and gain at the meets for these runners is not at all a strong indicator of standardized race performance without any meaningfully strong association in the local regression modeling. 
+
+```{r}
 ggplot(
   only_run %>%
     filter(!is.na(elevation_gain), !is.na(standardized_time)),
   aes(x = elevation_gain, y = standardized_time)
-) + 
-  geom_point(alpha = 0.05) +
-  geom_smooth(method = "lm", color = "red") +
+) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(
+    method = "loess",
+    span = 0.75,
+    color = "red",
+    se = TRUE
+  ) +
+  coord_cartesian(
+    xlim = quantile(only_run$elevation_gain, c(0.01, 0.99), na.rm = TRUE),
+    ylim = quantile(only_run$standardized_time, c(0.01, 0.99), na.rm = TRUE)
+  ) +
   labs(
-    title = "Figure 15: Standardized Race Performance vs. Elevation Gain",
-    x = "Race Elevation Gain",
+    title = "Figure 17: Standardized Race Performance vs. Elevation Loss",
+    x = "Race Elevation Loss",
     y = "Standardized Time"
-  )
+  ) + 
+  theme_minimal()
 ```
 
-Figure 16 below is similar, showing how standardized race times change as a result of elevation loss.
+Figure 16 below, once again, shows elevation loss versus standardized time. 
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r}
 ggplot(
   only_run %>%
     filter(!is.na(elevation_loss), !is.na(standardized_time)),
   aes(x = elevation_loss, y = standardized_time)
-) + 
+) +
   geom_point(alpha = 0.15) +
-  geom_smooth(method = "lm", color = "red") +
+  geom_smooth(
+    method = "loess",
+    span = 0.75,
+    color = "red",
+    se = TRUE
+  ) +
+  coord_cartesian(
+    xlim = quantile(only_run$elevation_loss, c(0.01, 0.99), na.rm = TRUE),
+    ylim = quantile(only_run$standardized_time, c(0.01, 0.99), na.rm = TRUE)
+  ) +
   labs(
-    title = "Figure 16: Standardized Race Performance vs. Elevation Loss",
+    title = "Figure 18: Standardized Race Performance vs. Elevation Loss",
     x = "Race Elevation Loss",
     y = "Standardized Time"
-  )
+  ) + 
+  theme_minimal()
 ```
 
-We can clearly see in these scatter plots that elevation gain and loss, respectively, have a positive, yet very weak correlation. We can conclude that the two variables attached with standardized scores have some tendency to increase together, but the relationship is not very reliable due to it being very weak in nature. The results from this graph, as well as the lack of amount of elevation gain and loss data in the data set, may likely reasonably lead us to take out elevation from the analysis for runner performance.
+Figure 17 compares the standardized time performance with 15 selected universities. These universities are ranked according to the median standardization time their athletes output, these are the 15 best universities in standardized run times. We see that the University of Connecticut and the University of Delaware have the lowest median times by a larger margin, which suggests that their athletes are typically performing better in their respective races than at other schools.
 
-We also can investigate the performances of athletes based on the team location. Due to the large number of teams, we start of by looking at the top 15 teams with the most participants and see their results. Figure 17 below displays these teams.
+We also see that even though there are differences here, there is a considerable amount of overlap among the top 15, showing that these performance times are quite similar across these selected universities. On top of that, the interquartile range of each university has variation among the athletes within each university, which indicates that there is plenty of individual performance differences at each school regardless of their ranking. 
 
-```{r echo=FALSE}
-team_counts = only_run %>%
-  group_by(team_name) %>%
-  summarise(
-    total_races = n()
-  )
+This figure suggests to us that the affiliation of the university is not something that completely distinguishes the performances of the athletes. Some universities do have lower median times, but the large similarities among the top schools suggest that the individual variation is the most important consideration when comparing the team's performances. 
 
-top_15_teams = team_counts %>%
-  slice_max(order_by = total_races, n = 15)
-
-top_15_data = only_run %>%
-  filter(team_name %in% top_15_teams$team_name)
-
-ggplot(top_15_data, aes(x = team_name, y = standardized_time)) +
-  geom_boxplot() +
-  coord_flip() +
+```{r}
+ggplot(
+  top_15_data, 
+  aes(x = reorder(team_name, standardized_time, FUN = median), y = standardized_time)
+) +
+  geom_boxplot(
+    fill = "steelblue",
+    alpha = 0.7,
+    width = 0.65,
+    outlier.alpha = 0.15,
+    ##outlier.size = 0.7
+    outlier.shape = NA
+  ) +
+  coord_flip(
+    ylim = c(-2,3)
+  ) +
   labs(
-    title = "Figure 17: Athlete Performance Across Team Locations",
-    x = "Team",
-    y = "Standardized Time"
-  )
+    title = "Figure 19: Athelete Performance Across Teams",
+    subtitle = "Universities ranked by median standardized time",
+    x = NULL,
+    y = "Stanardized Time"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 14), plot.subtitle = element_text(color = "gray"),
+        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
-
-We see in this box plot graph that most of the schools in the top 15 participation had a median time slightly less than 0. This indicates to us that many of the top schools and their location prepared their athletes well in most cases. Many of these schools are well-known for their athletics, so we can reasonably understand that it makes sense that they're going to be slightly above average in run times. As we go further into analysis, we can determine how potentially the altitudes and locations of these schools themselves allow the runners to be better prepared for certain altitude races around the country based upon that. For example, a east coast state, like Maryland, is going to have significantly lower altitude than a state like Colorado, where it is high. 
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
@@ -971,7 +1015,7 @@ ggplot(xc_monthly, aes(x = month, y = mean_time, color = gender, group = gender)
   geom_point(size = 2) +
   facet_wrap(~event_name) +
   labs(
-    title = "Figure 18: Average Cross Country Performances by Month (2003-2025)",
+    title = "Figure 20: Average Cross Country Performances by Month (2003-2025)",
     x = "Month",
     y = "Average Race Time (Minutes)",
     color = "Gender"
@@ -1000,7 +1044,7 @@ ggplot(track_monthly, aes(x = month, y = mean_time, color = gender, linetype = s
   geom_point(size = 2) +
   facet_wrap(~event_name, scales = "free_y") +
   labs(
-    title = "Figure 19: Average Track Performances by Month (2004-2026)",
+    title = "Figure 21: Average Track Performances by Month (2004-2026)",
     x = "Month",
     y = "Average Race Time (Seconds)",
     color = "Gender",
@@ -1039,7 +1083,7 @@ ggplot(xc_stakes, aes(x = stake_category, y = time_seconds / 60)) +
     scales = "free_y",
     labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))) +
   labs(
-    title = "Figure 20: Cross Country Performance by Race Stakes",
+    title = "Figure 22: Cross Country Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Minutes)",
   )
@@ -1074,7 +1118,7 @@ ggplot(sprint_stakes, aes(x = stake_category, y = time_seconds)) +
     scales = "free_y",
     ) +
   labs(
-    title = "Figure 21: Track Performance by Race Stakes",
+    title = "Figure 23: Track Performance by Race Stakes",
     x = "Race Stakes",
     y = "Race Time (Seconds)",
   )
@@ -1104,7 +1148,7 @@ ggplot(xc_nirca, aes(x = time_seconds / 60, fill = competition_type)) +
   facet_wrap(~event_name, scales = "free", labeller = as_labeller(c("6000m" = "6000m Women", "8000m" = "8000m Men"))
   ) +
   labs(
-    title = "Figure 22: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
+    title = "Figure 24: Cross Country Performance at NIRCA vs. Non-NIRCA Meets",
     x = "Race Time (Minutes)",
     y = "Density",
     fill = "Competition Type"
@@ -1133,7 +1177,7 @@ ggplot(track_400_800, aes(x = time_seconds, fill = round_type)) +
   geom_density(alpha=0.4) +
   facet_wrap(event_name ~ sport_name, scales = "free", ncol = 2) +
   labs(
-    title = "Figure 23: Indoor & Outdoor Track, Non-Finals vs. Finals (400m & 800m)",
+    title = "Figure 25: Indoor & Outdoor Track, Non-Finals vs. Finals (400m & 800m)",
     x = "Race Time (Seconds)",
     y = "Density",
     fill = "Round Type"
@@ -1151,13 +1195,8 @@ Further investigation revealed that several of the most pronounced patterns were
 
 Overall, our findings provide preliminary evidence that weather conditions may be associated with running performance differently across race distances, but the strength and direction of these relationships remain uncertain. In our final analysis, we plan to investigate these relationships more systematically while accounting for differences between meets and other factors that may influence race times. This will help us determine whether the patterns observed in our exploratory visualizations persist after considering potential confounding variables.
 
-### RQ2: Altitude, Elevation, and Team Location Exploration
 
-In our initial analysis of altitude, elevation, and location, we find that at least two of these are significant for our research in this data set. Elevation gain and loss, though ideally important for effecting race times, does not have a large amount of this data in this particular set, with about 23,000 for each out of the 187,000 in the original set. On top of that, we can see in the graphs that there is a positive but very weak relationship between the data points. Thus, this information does not seem to reveal much significance for the race times we have been provided.
 
-Altitude, however, appears to have more significance to the race times. We see that the runners times for "Low" and "High" altitudes, we find that the runners are slightly above average in their race times, at a median -0.1 and -0.2, respectively. We see that at "Moderate" altitudes that racers run at about average in their race times, with the median reaches 0. Based on the context of training and race locations at a general level, moderate altitude of just over 3000 is slightly above the average altitude in the country, and thus the standardized time at 0 seems reasonable for that altitude level. We also can see that those who ran at a "High" altitude in races had an average standardized score of -0.5, which is significantly above average. The main caveat there is that there not nearly as many locations with that high of an altitude, and so the samples are not as strong as the other three.
-
-When it comes to locations of the athletes' teams, we can initially look at the schools with the top 15 participation in races in the data set. All of the schools had at least a median score of 0 or less, indicating that they're at least average or above average in terms of race times. Future analysis will allow us more in depth breakdown of each team's training locations and how those altitudes might help or hurt them in their preparation for certain different altitudes at different races. Overall, it's very clear that the locations the runners are coming from most certainly do have an effect on how they perform at different races. 
 
 
 
@@ -1171,15 +1210,18 @@ When it comes to locations of the athletes' teams, we can initially look at the 
 
 ### RQ2: Altitude, Elevation, and Team Location Exploration
 
-
+It is important that we understand how outside factors such as altitude, climate, and team locations can affect the performance of the athletes. The most important factor of these is the altitude, which showed to be a significant factor on race times for these athletes. This is largely due to the altitude of the race locations versus likely the altitude of the runner's training location. Either way, it is clear altitude effects every race measured. The climate, more specifically the elevation loss and gain, do not appear to have a significant impact on the runner's times. While there was clear evidence of different times for different elevation loss and gain levels, the variance at basically every single level for both had so much variation that the relationship between elevation and runner times were not very strong at all. Similarly, the locations/schools of the runner's training location had some impact, but not significant impact. Schools such as the University of Connecticut and University of Delaware had the most successful runners via median levels, but ultimately it appeared that most schools/locations were not so significant on the athletes performances, more so the individual athlete's training regimes are likely much more significant. Overall, the analysis of these three factors has allowed us to better understand how altitude, climate, and team locations effects runner's times.
 
 ### RQ3: Exploring Race Context through Classifications and Characteristics
 
 It is crucial to understand both the circumstances surrounding race day as well as the characteristics inherent to a race. These characteristics include the type and classification of a race, which can have differing physical and mental impacts on athletes depending on the sport and event. The time in the season of which a race occurs will also inherently have an impact - races gain increased importance as the season wears on, and theoretically, athletes will strive to improve as a result. In the data visualizations for our third research question, we sought to identify trends that may indicate correlations between race stakes and athlete performance. Specifically, one might hypothesize that the greater the stakes, the faster the times.
 
 
-### 4.2 Findings of Note
+### 4.2 Interesting/Unexpected Findings
 
+### RQ2: Altitude, Elevation, and Team Location Exploration
+
+One of the unexpected findings within the analysis was the result of the elevation loss and gain effects as well as the location/school the runner's came from. The reason it was unexpected is just that we thought those two factors would be much more significant on the results. The elevation factors were certainly lacking in overall data, as there were a majority of the races without elevation recorded. However, the expectation was that those that did have elevation changes recorded would be effected much more largely than the very weak relationship that was found with elevation and race times. In terms of the location/school for each runner time, the thought was that there would be more significant variance in race times among schools than was shown, and that was interesting to uncover. 
 
 
 ### 4.3 Challenges and Limitations in Analysis
