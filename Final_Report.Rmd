@@ -960,7 +960,7 @@ ggplot(xc_monthly, aes(x = month, y = mean_time, color = gender, group = gender)
 Across the months of cross country, there are clear declines in times as the season wears on. The only exceptions occur with data that are likely outliers - for instance, 8000-meter races do not usually begin until well into September for men, since 5000-meter races tend to take up most of August. This establishes a correlation between improved performance and late-season races, though it should be stressed that time of season is just one factor in explaining this observation.  
   
 
-Similar visuals were generated for the sport of track. Complete visuals showing progressions across all the major events in both sports are found in the appendix. To give a sense of average progressions between the track sports, Figure 18 below displays events shared between indoor and outdoor track; it compares average performance progressions between the sports across the recorded years of 2008-2026. While there is some overlap in the seasons, indoor track typically occurs during the months of December-March, while outdoor track begins in early spring and runs through the summer.
+Similar visuals were generated for the sport of track. Complete visuals showing progressions across all the major events in both sports are found in the appendix (Figures 26 and 27). To give a sense of average progressions between the track sports, Figure 18 below displays events shared between indoor and outdoor track; it compares average performance progressions between the sports across the recorded years of 2008-2026. While there is some overlap in the seasons, indoor track typically occurs during the months of December-March, while outdoor track begins in early spring and runs through the summer.
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 shared_events = c("200m", "400m", "800m")
@@ -1204,8 +1204,6 @@ Mantzios, K., Ioannou, L. G., Panagiotaki, Z., Ziaka, S., Périard, J. D., Racin
 
 
 ## Appendix
-
-### RQ1: Individual Weather Variable Visualizations
 
 Figure 23 displays average standardized race times across five-degree temperature intervals containing at least 30 results for each distance category. Long-distance times generally trend slower at warmer temperatures, short-distance times fluctuate around zero, and middle-distance times show a single-meet spike near 67.5°F.
 
