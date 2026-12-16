@@ -418,7 +418,7 @@ indoor_events = c("60m", "200m", "400m", "800m", "Mile", "3000m")
 outdoor_events = c("100m", "200m", "400m", "800m", "1500m", "5000m")
 ```
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 event_summary = only_run %>%
   count(sport_name, event_name, name = "count") %>%
   filter(
@@ -442,7 +442,7 @@ Crucial to our analysis are the time performances of the athletes. The variable 
 
 Figure 3 displays distribution of cross country times across the 8000m, 6000m, and 5000m distances. Men typically only run the 8000m, while there is data for both men and women in the 6000m and 5000m.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 xc = only_run %>%
   filter(sport_name == "Cross Country", event_name %in% xc_events) %>%
   mutate(time_minutes = time_seconds / 60)
@@ -512,7 +512,7 @@ These calculations showed that the outdoor races in our weather-analysis dataset
 To further examine the weather conditions represented in our dataset, we created a histogram showing the distribution of recorded race temperatures. This visualization allows us to identify the most common temperature ranges and evaluate how well unusually hot or cold conditions are represented.
 
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 ggplot(weather_run, aes(x = temperature)) +
   geom_histogram(binwidth = 5, fill = "gray", color = "black") +
   labs(x = "Temperature (°F)", y = "Number of Race Results", title = "Figure 4: Distribution of Race Observations Across Temperature Groups")
@@ -548,7 +548,7 @@ only_run %>%
 
 Figure 5, below, is showing the distribution of races and the number of observations at each altitude.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 ggplot(only_run, aes(x = altitude)) + 
   geom_histogram(bins = 30, fill = "gray", color = "black") +
   labs(
@@ -560,7 +560,7 @@ ggplot(only_run, aes(x = altitude)) +
 
 The below figure shows us how courses are distributed in terms of their elevation gain.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 ggplot(only_run, aes(x = elevation_gain)) + 
   geom_histogram(bins = 30, fill = "gray", color = "black") +
   labs(
@@ -572,7 +572,7 @@ ggplot(only_run, aes(x = elevation_gain)) +
 
 The following figure shows distribution of races that experience elevation loss.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 ggplot(only_run, aes(x = elevation_loss)) + 
   geom_histogram(bins = 30, fill = "gray", color = "black") +
   labs(
@@ -598,13 +598,13 @@ only_run %>%
 
 Figure 8 below illustrates to us the geographic distribution of all of the observations found within the data set. It highlights each of the states that have the largest number of results recorded within the data set. This distribution of states is certainly not uniform for all states, and is instead considerably taken up by a relatively small number of states as seen in the chart. This distribution provides us the context that the observations do cover multiple states, however, the data set should not be expected represent the entire United States in this analysis as not necessarily every state is considerably effective in the number of results it records. 
 
-```{r}
+```{r echo=FALSE, fig.align="center", message=FALSE, warning=FALSE, out.width="70%"}
 only_run %>%
   filter(!is.na(meet_state)) %>%
   count(meet_state, sort = TRUE) %>%
   filter(n > 500) %>%
   ggplot(aes(x = reorder(meet_state, n), y = n)) + 
-  geom_col(fill = "steelblue", width = 0.7) + 
+  geom_col(fill = "grey", width = 0.7) + 
   geom_text(
     aes(label = scales::label_comma()(n)),
     hjust = -0.15,
@@ -628,7 +628,8 @@ only_run %>%
   count(gender) %>% 
   mutate(percent = n / sum(n) * 100)
 ```
-```{r echo=FALSE, fig.height=3}
+
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 ggplot(only_run, aes(x = gender)) + 
   geom_bar(width = 0.5) + 
   labs(
@@ -651,7 +652,7 @@ only_run %>%
 
 ```
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 only_run %>% 
   count(team_name, sort = TRUE) %>%
   slice_head(n = 15) %>%
@@ -680,7 +681,7 @@ To examine potential interactions between weather variables concisely, we combin
 
 We first examined how temperature and relative humidity jointly relate to standardized race times across short-, middle-, and long-distance events. Higher humidity can reduce the body's ability to dissipate heat, which may have a stronger effect on performance at warmer temperatures and over longer race distances. Figure 11 compares average standardized finishing times across temperature and humidity categories within each distance group.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 temp_humid_summary = weather_run %>%
   mutate(
     temperature_category = factor(
@@ -720,7 +721,7 @@ In contrast, middle- and short-distance events have substantially fewer combinat
 
 Next, we examined whether the relationship between wind speed and standardized race time differs across temperature conditions. Because outdoor weather measurements are heavily concentrated in long-distance events—and because short- and middle-distance categories have limited data when divided across two weather variables—Figure 12 focuses specifically on long-distance races, plotting average standardized times across two-MPH wind-speed intervals faceted by temperature category.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 temp_wind_summary = weather_run %>%
   filter(distance_category == "Long Distance") %>%
   mutate(
@@ -808,7 +809,7 @@ only_run <- only_run %>%
 
 As we explore the different effects of certain contexts on race, some of the most important are the location and altitude of the race itself. Depending on where certain races are held around the country, runners are likely to find individual differences among them, specifically related to altitude and sometimes elevation. Either way, we want to determine how much altitude and race location themselves are effecting the runner's performances. We determined it'd be best to split altitudes into four categories: Low, Moderate, High, and Very High, in order to more easily visualize the altitude data.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 only_run %>%
   mutate(
     altitude_category = case_when(
@@ -836,7 +837,7 @@ Figures 14 and 15 examine the relationship of elevation gain and elevation loss 
 
 It's shown that the pattern of this curve is similar to the linear relationship we first explored. This allows us to conclude that the elevation loss and gain at the meets for these runners is not at all a strong indicator of standardized race performance without any meaningfully strong association in the local regression modeling. 
 
-```{r}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 ggplot(
   only_run %>%
     filter(!is.na(elevation_gain), !is.na(standardized_time)),
@@ -863,7 +864,7 @@ ggplot(
 
 Figure 15 below, once again, shows elevation loss versus standardized time. 
 
-```{r}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 ggplot(
   only_run %>%
     filter(!is.na(elevation_loss), !is.na(standardized_time)),
@@ -894,7 +895,7 @@ We also see that even though there are differences here, there is a considerable
 
 This figure suggests to us that the affiliation of the university is not something that completely distinguishes the performances of the athletes. Some universities do have lower median times, but the large similarities among the top schools suggest that the individual variation is the most important consideration when comparing the team's performances. 
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 team_counts = only_run %>%
   group_by(team_name) %>%
   summarise(
@@ -912,7 +913,7 @@ ggplot(
   aes(x = reorder(team_name, standardized_time, FUN = median), y = standardized_time)
 ) +
   geom_boxplot(
-    fill = "steelblue",
+    fill = "grey",
     alpha = 0.7,
     width = 0.65,
     outlier.alpha = 0.15,
@@ -935,7 +936,7 @@ When exploring race context, it is imperative to examine the stakes of the races
 
 The first visuals below explore progressions across the season for major events within the sports. These visuals use raw result times since each season occurs across a different span of months. Cross country occurs during the months of August-November, though a majority of meets occur between September and October. Figure 17 averages times for each month across all years of data, which spans 2003-2025.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 xc_monthly = only_run %>%
   filter(
     sport_name == "Cross Country", 
@@ -961,7 +962,7 @@ Across the months of cross country, there are clear declines in times as the sea
 
 Similar visuals were generated for the sport of track. Complete visuals showing progressions across all the major events in both sports are found in the appendix (Figures 26 and 27). To give a sense of average progressions between the track sports, Figure 18 below displays events shared between indoor and outdoor track; it compares average performance progressions between the sports across the recorded years of 2008-2026. While there is some overlap in the seasons, indoor track typically occurs during the months of December-March, while outdoor track begins in early spring and runs through the summer.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 shared_events = c("200m", "400m", "800m")
 
 track_monthly = only_run %>%
@@ -991,7 +992,7 @@ While there were clear declines in times across the season for cross country, th
 
 The next step in exploring potential effects of race stakes is looking at performances across the different race classifications. "Race classification" denotes the level and importance of a race, beginning with Regular Season and followed by Regionals and Nationals. Figure 19 maps out the distributions of performances across the two major events in cross country according to these classifications. All of these classifications fall under the NIRCA umbrella - that is, all of the represented performances came from club-only meets.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 xc_stakes = only_run %>%
   mutate(
     stake_category = case_when(
@@ -1028,7 +1029,7 @@ The plots above show clear declines from regular meets to nationals; average rac
 
 A similar visualization was developed in Figure 20 for track; due to the volume of events, certain events from across the spectrum of distances were chosen to best represent the range of distances in the sport. This includes a short sprint (100m), a long sprint (400m), and a middle distance (1500m). Furthermore, the "Regional" classification does not exist for track in this dataset, so only performances in Regular Season vs. Championship meets could be compared here.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 sprint_stakes = only_run %>%
   mutate(
     stake_category = case_when(
@@ -1065,7 +1066,7 @@ Again, all events experienced improvements in times from regular season to natio
   
 In exploring race stakes, it is also necessary to compare performance distributions between NIRCA and non-NIRCA races. NIRCA races include club-only amateur collegiate athletes, while non-NIRCA races can be hosted by other governing bodies such as the NCAA. This means that, in non-NIRCA races, amateur athletes may be competing against high-level NCAA athletes. Among the two major races in the sport of cross country, performance distributions are compared between NIRCA and non-NIRCA races in Figure 21.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 xc_nirca = only_run %>%
   mutate(
     competition_type = case_when(
@@ -1095,7 +1096,7 @@ The distributions in Figure 22 show that non-NIRCA races feature faster typical 
   
 One final analysis concerns that of the `event_type` variable, which is suited particularly for the sport of track. Due to the short distance of races, track events are often run multiple times in a meet, where top athletes qualify for future rounds. Events that are the final round are designated "Finals", and it is worth exploring whether times are generally faster in the last round with final race placement at stake. To give an idea of this, a couple of events (400m and 800m) shared between indoor and outdoor were selected for analysis in Figure 22, which displays performance distributions in these events, grouped by round designation.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 track_400_800 = only_run %>%
   mutate(
     round_type = case_when(
@@ -1206,7 +1207,7 @@ Mantzios, K., Ioannou, L. G., Panagiotaki, Z., Ziaka, S., Périard, J. D., Racin
 
 Figure 23 displays average standardized race times across five-degree temperature intervals containing at least 30 results for each distance category. Long-distance times generally trend slower at warmer temperatures, short-distance times fluctuate around zero, and middle-distance times show a single-meet spike near 67.5°F.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 temp_summary = weather_run %>%
   mutate(temp_group = floor(temperature / 5) * 5) %>%
   group_by(distance_category, temp_group) %>%
@@ -1225,7 +1226,7 @@ ggplot(temp_summary, aes(x = temp_group, y = avg_time)) +
 
 Figure 24 displays average standardized race times across five-percentage-point relative humidity intervals containing at least 30 results for each distance category. Long-distance times remain close to the event average with slightly slower results at the highest humidity levels, while middle- and short-distance events exhibit sharp spikes near 32.5% humidity that reflect observations concentrated within a small number of meets.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 humidity_summary = weather_run %>%
   mutate(humidity_group = floor(humidity / 5) * 5) %>%
   group_by(distance_category, humidity_group) %>%
@@ -1244,7 +1245,7 @@ ggplot(humidity_summary, aes(x = humidity_group, y = avg_time)) +
 
 Figure 25 displays average standardized race times across two-MPH wind-speed intervals containing at least 30 results for each distance category. Long-distance times show an irregular downward trend at higher recorded wind speeds, whereas middle- and short-distance events show spikes at low wind speeds, though runner-relative wind direction is not recorded in the dataset.
 
-```{r echo=FALSE}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 wind_summary = weather_run %>%
   mutate(wind_group = floor(wind_speed / 2) * 2) %>%
   group_by(distance_category, wind_group) %>%
@@ -1263,7 +1264,7 @@ ggplot(wind_summary, aes(x = wind_group, y = avg_time)) +
 
 Figure 26 below shows the average season progressions across all the major events in indoor track.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 indoor_monthly = only_run %>%
   filter(
     sport_name == "Indoor Track",
@@ -1289,7 +1290,7 @@ ggplot(indoor_monthly, aes(x = month, y = mean_time, color = gender, group = gen
 
 Figure 27 below shows the average season progressions across all the major events in outdoor track.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE, out.width="70%", fig.align="center"}
 outdoor_monthly = only_run %>%
   filter(
     sport_name == "Outdoor Track",
