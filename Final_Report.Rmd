@@ -905,42 +905,6 @@ only_run %>%
 
 We can see based off this box plot that the median indicates that moderate level of altitudes find an average standardization score of 0, which is about an average score in this set of race times. For both High and Low altitudes, we can see that the median hovers around -0.1 or -0.2 for both, indicating that runners tend to score slightly above average in those altitudes. For Very High altitudes, we see a median of about -0.5, which is significantly above the average score. Therefore, we can conclude that altitude of the, for the most part, is not super significant for race times aside from those with Very High altitudes.
 
-We also can look at elevation gain and elevation loss. We don't have nearly as much data on this as altitude, but still is good to understand how, if at all, the elevation gain and elevation loss is effecting the runner's performances. Figure 15 below shows how the standardized race results change based on elevation gain.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-ggplot(
-  only_run %>%
-    filter(!is.na(elevation_gain), !is.na(standardized_time)),
-  aes(x = elevation_gain, y = standardized_time)
-) + 
-  geom_point(alpha = 0.05) +
-  geom_smooth(method = "lm", color = "red") +
-  labs(
-    title = "Figure 15: Standardized Race Performance vs. Elevation Gain",
-    x = "Race Elevation Gain",
-    y = "Standardized Time"
-  )
-```
-
-Figure 16 below is similar, showing how standardized race times change as a result of elevation loss.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-ggplot(
-  only_run %>%
-    filter(!is.na(elevation_loss), !is.na(standardized_time)),
-  aes(x = elevation_loss, y = standardized_time)
-) + 
-  geom_point(alpha = 0.15) +
-  geom_smooth(method = "lm", color = "red") +
-  labs(
-    title = "Figure 16: Standardized Race Performance vs. Elevation Loss",
-    x = "Race Elevation Loss",
-    y = "Standardized Time"
-  )
-```
-
-We can clearly see in these scatter plots that elevation gain and loss, respectively, have a positive, yet very weak correlation. We can conclude that the two variables attached with standardized scores have some tendency to increase together, but the relationship is not very reliable due to it being very weak in nature. The results from this graph, as well as the lack of amount of elevation gain and loss data in the data set, may likely reasonably lead us to take out elevation from the analysis for runner performance.
-
 Figures 15 and 16 examine the relationship of elevation gain and elevation loss with the standardized times. This time around, the attempt was with using a LOESS local regression curve. The results still indicate that elevation gain and loss have a weak positive association with the runner's race times. The curve does initially increase slightly for both but does smooth off quite quickly. We can see that there is quite a bit of variation in performance at basically all elevation levels. Despite removing the higher percentile outliers on either end of both the elevation gain/loss and standardized times, we are still left with large variations at each elevation levels.
 
 It's shown that the pattern of this curve is similar to the linear relationship we first explored. This allows us to conclude that the elevation loss and gain at the meets for these runners is not at all a strong indicator of standardized race performance without any meaningfully strong association in the local regression modeling. 
@@ -963,7 +927,7 @@ ggplot(
     ylim = quantile(only_run$standardized_time, c(0.01, 0.99), na.rm = TRUE)
   ) +
   labs(
-    title = "Figure 16: Standardized Race Performance vs. Elevation Loss",
+    title = "Figure 15: Standardized Race Performance vs. Elevation Loss",
     x = "Race Elevation Loss",
     y = "Standardized Time"
   ) + 
