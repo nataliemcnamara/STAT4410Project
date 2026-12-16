@@ -903,7 +903,19 @@ We also see that even though there are differences here, there is a considerable
 
 This figure suggests to us that the affiliation of the university is not something that completely distinguishes the performances of the athletes. Some universities do have lower median times, but the large similarities among the top schools suggest that the individual variation is the most important consideration when comparing the team's performances. 
 
-```{r}
+```{r echo=FALSE}
+team_counts = only_run %>%
+  group_by(team_name) %>%
+  summarise(
+    total_races = n()
+  )
+
+top_15_teams = team_counts %>%
+  slice_max(order_by = total_races, n = 15)
+
+top_15_data = only_run %>%
+  filter(team_name %in% top_15_teams$team_name)
+
 ggplot(
   top_15_data, 
   aes(x = reorder(team_name, standardized_time, FUN = median), y = standardized_time)
@@ -913,7 +925,6 @@ ggplot(
     alpha = 0.7,
     width = 0.65,
     outlier.alpha = 0.15,
-    ##outlier.size = 0.7
     outlier.shape = NA
   ) +
   coord_flip(
